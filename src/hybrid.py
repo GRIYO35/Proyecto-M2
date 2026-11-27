@@ -36,7 +36,7 @@ def rrf(rankings: list[list[str]], k: int = RRF_K) -> list[tuple[str, float]]:
 class RetrievedChunk:
     """Un chunk devuelto por la búsqueda.
 
-    `score` depende del modo: RRF en hybrid (~0.016 a 0.033 con k=60), similitud coseno en
+    `score` depende del modo: RRF en hybrid (0.0125 a 0.0328 con k=60 y 20 candidatos), coseno en
     vector, puntaje BM25 en lexical. Los rank son la posición (desde 1) en cada buscador, o
     None si no estuvo entre sus candidatos.
     """
