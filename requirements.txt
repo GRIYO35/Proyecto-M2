@@ -1,0 +1,18 @@
+# LLM y embeddings (generación, juez y text-embedding-3-small)
+openai==3.45.0
+anthropic==2.1.0
+
+# Índice vectorial persistente, conteo de tokens para el chunking y búsqueda léxica
+chromadb==1.5.9
+tiktoken==0.14.0
+rank-bm25==0.2.2
+
+# Configuración: prompts en YAML y claves desde .env
+pyyaml==6.0.3
+python-dotenv==1.2.4
+
+# Desarrollo: suite de tests (pytest -m "not final")
+pytest==9.2.0
+
+# Opcional: EMBEDDING_PROVIDER=local (descarga torch, ~1 GB). Instalar a mano si se usa:
+# sentence-transformers

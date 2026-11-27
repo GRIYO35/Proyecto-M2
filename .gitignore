@@ -1,0 +1,17 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciales: nunca se versionan (usar .env.example como plantilla)
+.env
+
+# Índice vectorial: se reconstruye con python -m ingest.ingest
+data/chroma/
+
+# IDE / sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
