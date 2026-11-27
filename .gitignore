@@ -15,3 +15,6 @@ data/chroma/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Referencia temporal: RAG previo hecho en Proyecto-M1 (se borra al terminar la fase 11)
+_legacy_m1_rag/
