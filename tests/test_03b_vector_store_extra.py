@@ -58,3 +58,34 @@ def test_resultado_normal_no_avisa(store, monkeypatch, caplog):
 def test_ef_search_fijo_en_la_coleccion(built_index, strategy):
     from src.vector_store import EF_SEARCH, VectorStore
     assert VectorStore(built_index["persist_dir"], strategy).info()["ef_search"] == EF_SEARCH
+
+
+def test_embedder_openai_reintenta_errores_de_conexion(monkeypatch):
+    """Sin red: el cliente simulado falla 2 veces con 'Connection error' y después responde."""
+    import types
+
+    import httpx
+    import openai
+
+    import src.llm as llm_mod
+    from src.embeddings import OpenAIEmbedder
+
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    import src.embeddings as emb_mod
+    monkeypatch.setattr(emb_mod.time, "sleep", lambda s: None)
+
+    class Embeddings:
+        intentos = 0
+
+        def create(self, model, input):
+            Embeddings.intentos += 1
+            if Embeddings.intentos <= 2:
+                raise openai.APIConnectionError(request=httpx.Request("POST", "https://api.openai.com"))
+            data = [types.SimpleNamespace(index=i, embedding=[float(i)]) for i in reversed(range(len(input)))]
+            return types.SimpleNamespace(data=data, usage=types.SimpleNamespace(prompt_tokens=7))
+
+    e = OpenAIEmbedder()
+    e._client = types.SimpleNamespace(embeddings=Embeddings())
+    assert e.embed(["a", "b"]) == [[0.0], [1.0]]          # ordenado por index
+    assert Embeddings.intentos == 3 and e.tokens_used == 7

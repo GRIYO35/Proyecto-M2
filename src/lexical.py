@@ -31,26 +31,49 @@ def _strip_accents(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn")
 
 
-def tokenize(text: str) -> list[str]:
+def _stemmer():
+    """Stemmer Snowball en español; se importa sólo si se pide stemming (dependencia opcional)."""
+    global _STEMMER
+    if _STEMMER is None:
+        try:
+            import snowballstemmer
+        except ImportError as e:
+            raise RuntimeError("stem=True requiere snowballstemmer: pip install snowballstemmer") from e
+        _STEMMER = snowballstemmer.stemmer("spanish")
+    return _STEMMER
+
+
+_STEMMER = None
+
+
+def tokenize(text: str, stem: bool = False) -> list[str]:
     """Normaliza y parte un texto para BM25.
 
     Minúsculas, sin tildes, split por todo lo que no sea alfanumérico y sin stopwords.
+    Con `stem=True` (experimento de la fase 10) además reduce cada token a su raíz
+    ("enfermo"/"enfermedad" -> "enferm"); los tokens con dígitos no se tocan.
 
     Args:
         text: texto de un chunk o de una consulta.
+        stem: aplicar stemming Snowball en español.
 
     Returns:
         Tokens en orden (puede tener repetidos: BM25 usa la frecuencia).
     """
-    return [t for t in re.split(r"[^a-z0-9]+", _strip_accents(text.lower())) if t and t not in STOPWORDS]
+    tokens = [t for t in re.split(r"[^a-z0-9]+", _strip_accents(text.lower())) if t and t not in STOPWORDS]
+    if not stem:
+        return tokens
+    s = _stemmer()
+    return [t if any(c.isdigit() for c in t) else s.stemWord(t) for t in tokens]
 
 
 class BM25Index:
     """Índice BM25Okapi (k1=1.5, b=0.75) sobre una lista de chunks."""
 
-    def __init__(self, records: list[dict]):
+    def __init__(self, records: list[dict], stem: bool = False):
         """Args:
         records: dicts con al menos chunk_id y content (lo que da VectorStore.get_all()).
+        stem: tokenizar con stemming (chunks y consultas por igual).
 
         Raises:
             ValueError: si no hay registros.
@@ -58,7 +81,8 @@ class BM25Index:
         if not records:
             raise ValueError("BM25Index necesita al menos un chunk")
         self.ids = [r["chunk_id"] for r in records]
-        self._bm25 = BM25Okapi([tokenize(r["content"]) for r in records], k1=BM25_K1, b=BM25_B)
+        self.stem = stem
+        self._bm25 = BM25Okapi([tokenize(r["content"], stem) for r in records], k1=BM25_K1, b=BM25_B)
 
     def search(self, query: str, k: int) -> list[tuple[str, float]]:
         """Los `k` chunks con mayor puntaje BM25.
@@ -71,7 +95,7 @@ class BM25Index:
             Lista de (chunk_id, score) de mayor a menor, sólo con score > 0
             (un chunk que no comparte términos con la consulta no aparece).
         """
-        tokens = tokenize(query)
+        tokens = tokenize(query, self.stem)
         if not tokens:
             return []
         scores = self._bm25.get_scores(tokens)

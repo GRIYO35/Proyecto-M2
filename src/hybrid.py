@@ -55,7 +55,8 @@ class RetrievedChunk:
 class HybridRetriever:
     """Busca en la colección de una estrategia con los modos hybrid, vector o lexical."""
 
-    def __init__(self, persist_dir: Path | str, strategy: str, embedder, candidates: int = 20, rrf_k: int = RRF_K):
+    def __init__(self, persist_dir: Path | str, strategy: str, embedder, candidates: int = 20, rrf_k: int = RRF_K,
+                 stem: bool = False):
         """Abre el índice y arma BM25 en memoria con sus chunks (no embebe ni reindexa).
 
         Args:
@@ -64,6 +65,7 @@ class HybridRetriever:
             embedder: el mismo modelo con que se indexó.
             candidates: cuántos resultados trae cada buscador antes de fusionar.
             rrf_k: constante de RRF.
+            stem: BM25 con stemming (experimento de la fase 10; apagado por defecto).
 
         Raises:
             IndexNotFoundError: si no existe la colección.
@@ -76,7 +78,7 @@ class HybridRetriever:
         self.store = VectorStore(persist_dir, strategy)
         self.store.check_embedder(embedder)
         self.records = {r["chunk_id"]: r for r in self.store.get_all()}
-        self.bm25 = BM25Index(list(self.records.values()))
+        self.bm25 = BM25Index(list(self.records.values()), stem=stem)
 
     def _to_chunk(self, cid: str, score: float, vrank, lrank, sim) -> RetrievedChunk:
         """Arma un RetrievedChunk con el contenido y la metadata del índice."""

@@ -212,7 +212,7 @@ def summarize_generation(records: list[dict]) -> dict:
     out_of_scope = [g for r, g in gens if r["fuera_de_alcance"]]
     in_scope = [g for r, g in gens if not r["fuera_de_alcance"]]
     ok = [g for _, g in gens if "error" not in g]
-    latencies = [g["latency_s"] for g in ok if not g.get("from_cache")]
+    latencies = [g["latency_s"] for g in ok]  # la latencia original queda guardada en la caché
     rate = lambda xs, pred: sum(pred(x) for x in xs) / len(xs) if xs else None
     return {
         "faithfulness": sum(faith) / len(faith) if faith else None,
@@ -234,7 +234,8 @@ def summarize_generation(records: list[dict]) -> dict:
 # ------------------------------------------------------------------ API
 def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = DEFAULT_DATASET,
               persist_dir: Path | str | None = None, embedder=None, llm=None, judge_llm=None,
-              skip_generation: bool = False, mode: str = "hybrid", cache_dir: Path | str | None = None) -> dict:
+              skip_generation: bool = False, mode: str = "hybrid", cache_dir: Path | str | None = None,
+              stem: bool = False) -> dict:
     """Corre la suite para cada estrategia con el mismo dataset y top_k.
 
     Args:
@@ -248,6 +249,7 @@ def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = D
         skip_generation: sólo retrieval (sin llamadas a LLM).
         mode: "hybrid" | "vector" | "lexical".
         cache_dir: carpeta de caché; None = sin caché.
+        stem: BM25 con stemming (experimento de la fase 10).
 
     Returns:
         {"config": {...}, "results": {estrategia: {retrieval, retrieval_by_type, generation, per_question}}}.
@@ -268,7 +270,7 @@ def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = D
 
     report = {
         "config": {
-            "top_k": top_k, "mode": mode, "n_questions": len(dataset), "embedding_model": embedder.model_name,
+            "top_k": top_k, "mode": mode, "stem": stem, "n_questions": len(dataset), "embedding_model": embedder.model_name,
             "dataset": str(dataset_path), "strategies": list(strategies),
             "llm": None if skip_generation else _model_name(llm),
             "judge": None if skip_generation else _model_name(judge_llm),
@@ -278,7 +280,7 @@ def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = D
         "results": {},
     }
     for strategy in strategies:
-        retriever = HybridRetriever(persist_dir, strategy, embedder)
+        retriever = HybridRetriever(persist_dir, strategy, embedder, stem=stem)
         records = []
         for i, q in enumerate(dataset, 1):
             records.append(evaluate_question(q, strategy, retriever, top_k, mode, llm=None if skip_generation else llm,
@@ -299,7 +301,7 @@ def format_summary(report: dict) -> str:
     """Tabla resumen (markdown) para stdout."""
     fmt = lambda v: "—" if v is None else f"{v:.2f}"
     cfg = report["config"]
-    lines = [f"top_k={cfg['top_k']} · mode={cfg['mode']} · {cfg['n_questions']} preguntas · embeddings={cfg['embedding_model']}",
+    lines = [f"top_k={cfg['top_k']} · mode={cfg['mode']} · stem={cfg.get('stem', False)} · {cfg['n_questions']} preguntas · embeddings={cfg['embedding_model']}",
              "", "| estrategia | precision | recall | hit_rate | mrr | n |", "|---|---|---|---|---|---|"]
     for s, r in report["results"].items():
         m = r["retrieval"]
@@ -332,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=MODES, default="hybrid")
     parser.add_argument("--skip-generation", action="store_true", help="sólo retrieval, sin LLM")
     parser.add_argument("--no-cache", action="store_true", help="regenera respuestas y veredictos")
+    parser.add_argument("--stem", action="store_true", help="BM25 con stemming (experimento)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     args = parser.parse_args(argv)
@@ -340,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         report = run_evals(args.strategies, args.top_k or get_settings().top_k, dataset_path=args.dataset,
-                           skip_generation=args.skip_generation, mode=args.mode,
+                           skip_generation=args.skip_generation, mode=args.mode, stem=args.stem,
                            cache_dir=None if args.no_cache else DEFAULT_CACHE)
     except Exception as e:  # índice faltante, mismatch de embedder, API key...
         log.error("%s: %s", type(e).__name__, e)

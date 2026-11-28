@@ -5,13 +5,17 @@ Todos cumplen el mismo protocolo, así la ingesta y la consulta no saben cuál u
 """
 
 import hashlib
+import logging
 import math
 import os
 import re
+import time
 import unicodedata
 from typing import Protocol
 
 from src.config import get_settings
+
+log = logging.getLogger("embeddings")
 
 OPENAI_DIMS = {"text-embedding-3-small": 1536, "text-embedding-3-large": 3072}
 LOCAL_DEFAULT_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
@@ -89,7 +93,34 @@ class OpenAIEmbedder:
         self.dim = OPENAI_DIMS[model_name]
         self.batch_size = batch_size
         self.tokens_used = 0  # acumulado, para estimar costo
-        self._client = openai.OpenAI(max_retries=3, timeout=30)
+        self._openai = openai
+        # max_retries=0: los reintentos con backoff son los mismos que los del LLM (src/llm.py).
+        self._client = openai.OpenAI(max_retries=0, timeout=30)
+
+    def _create(self, batch: list[str]):
+        """Una request de embeddings con reintentos y backoff exponencial ante fallas transitorias.
+
+        Raises:
+            EmbeddingConfigError: si la API rechaza la request (4xx que no sea 429).
+            openai.APIConnectionError / RateLimitError / APIStatusError: si se agotan los intentos.
+        """
+        from src.llm import MAX_ATTEMPTS, backoff_wait
+
+        oa = self._openai
+        for attempt in range(MAX_ATTEMPTS):
+            try:
+                return self._client.embeddings.create(model=self.model_name, input=batch)
+            except oa.APIStatusError as e:
+                if e.status_code != 429 and e.status_code < 500:
+                    raise EmbeddingConfigError(f"OpenAI rechazó la request de embeddings ({e.status_code}): {e.message}") from e
+                error = e
+            except oa.APIConnectionError as e:  # incluye timeouts
+                error = e
+            if attempt == MAX_ATTEMPTS - 1:
+                raise error
+            wait = backoff_wait(attempt, None)
+            log.warning("[embeddings] intento %d/%d falló (%s); reintento en %.1fs", attempt + 1, MAX_ATTEMPTS, error, wait)
+            time.sleep(wait)
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         """Embebe en lotes de `batch_size`.
@@ -107,7 +138,7 @@ class OpenAIEmbedder:
             raise ValueError("No se pueden embeber textos vacíos.")
         vectors: list[list[float]] = []
         for i in range(0, len(texts), self.batch_size):
-            resp = self._client.embeddings.create(model=self.model_name, input=texts[i : i + self.batch_size])
+            resp = self._create(texts[i : i + self.batch_size])
             # cada item trae su `index`: se ordena en vez de asumir que vienen en orden
             vectors.extend(d.embedding for d in sorted(resp.data, key=lambda d: d.index))
             self.tokens_used += resp.usage.prompt_tokens
