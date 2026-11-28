@@ -1,0 +1,67 @@
+{
+  "user_question": "¿Nubbix tiene estacionamiento para empleados en la oficina?",
+  "system_answer": "No encontré esa información en la documentación oficial de Nubbix.",
+  "chunks_related": [],
+  "meta": {
+    "prompt_version": "v2",
+    "refusal": true,
+    "invalid_citations": [],
+    "uncited": false,
+    "retrieved": [
+      {
+        "chunk_id": "hr_policies.md_0",
+        "score": 0.03278688524590164,
+        "vector_rank": 1,
+        "lexical_rank": 1,
+        "similarity": 0.5611771941184998,
+        "cited": false
+      },
+      {
+        "chunk_id": "it_manual.md_5",
+        "score": 0.0315136476426799,
+        "vector_rank": 5,
+        "lexical_rank": 2,
+        "similarity": 0.5192797183990479,
+        "cited": false
+      },
+      {
+        "chunk_id": "hr_policies.md_1",
+        "score": 0.03149801587301587,
+        "vector_rank": 4,
+        "lexical_rank": 3,
+        "similarity": 0.5464648008346558,
+        "cited": false
+      },
+      {
+        "chunk_id": "hr_policies.md_3",
+        "score": 0.03057889822595705,
+        "vector_rank": 3,
+        "lexical_rank": 8,
+        "similarity": 0.5487126708030701,
+        "cited": false
+      }
+    ],
+    "strategy": "structure",
+    "mode": "hybrid",
+    "top_k": 4,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_tokens": 16,
+    "llm_calls": [
+      {
+        "provider": "openai",
+        "model": "gpt-4.1-mini",
+        "prompt_tokens": 990,
+        "completion_tokens": 14,
+        "latency_s": 1.415900700027123,
+        "attempts": 1,
+        "cost_usd": 0.0004184
+      }
+    ],
+    "prompt_tokens": 990,
+    "completion_tokens": 14,
+    "cost_usd": 0.0004184,
+    "latency_retrieval_s": 1.1651,
+    "latency_generation_s": 1.4169,
+    "latency_total_s": 2.582
+  }
+}

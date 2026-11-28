@@ -1,0 +1,1921 @@
+{
+  "config": {
+    "top_k": 4,
+    "mode": "lexical",
+    "stem": false,
+    "n_questions": 43,
+    "embedding_model": "text-embedding-3-small",
+    "dataset": "C:\\Users\\malbarado\\Desktop\\ai-engineering\\Proyecto-M2\\evals\\dataset.jsonl",
+    "strategies": [
+      "structure",
+      "fixed"
+    ],
+    "llm": null,
+    "judge": null,
+    "prompt_generation": "v2",
+    "prompt_judge": "v1",
+    "timestamp": "2026-11-28T12:08:58+00:00",
+    "cache_hits": 0
+  },
+  "results": {
+    "structure": {
+      "retrieval": {
+        "precision": 0.26973684210526316,
+        "recall": 0.9105263157894737,
+        "hit_rate": 0.9210526315789473,
+        "mrr": 0.8464912280701754,
+        "n": 38
+      },
+      "retrieval_by_type": {
+        "directa": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "sinonimo": {
+          "precision": 0.1875,
+          "recall": 0.75,
+          "hit_rate": 0.75,
+          "mrr": 0.6666666666666666,
+          "n": 8
+        },
+        "cruza_documentos": {
+          "precision": 0.5,
+          "recall": 0.9199999999999999,
+          "hit_rate": 1.0,
+          "mrr": 0.9,
+          "n": 5
+        },
+        "distractor": {
+          "precision": 0.25,
+          "recall": 0.9166666666666666,
+          "hit_rate": 0.9166666666666666,
+          "mrr": 0.7777777777777778,
+          "n": 12
+        },
+        "parcial": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "termino_exacto": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 4
+        }
+      },
+      "generation": null,
+      "per_question": [
+        {
+          "id": "G-01",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002959000412374735,
+          "generation": null
+        },
+        {
+          "id": "G-02",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.3333333333333333
+          },
+          "retrieval_latency_s": 0.00020219990983605385,
+          "generation": null
+        },
+        {
+          "id": "G-03",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.000668100081384182,
+          "generation": null
+        },
+        {
+          "id": "G-04",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00015859981067478657,
+          "generation": null
+        },
+        {
+          "id": "G-05",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_1"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 6.110011599957943e-05,
+          "generation": null
+        },
+        {
+          "id": "G-06",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00019040005281567574,
+          "generation": null
+        },
+        {
+          "id": "G-07",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [],
+          "expected_ids": [
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 4.540011286735535e-05,
+          "generation": null
+        },
+        {
+          "id": "G-08",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 0.0001862999051809311,
+          "generation": null
+        },
+        {
+          "id": "G-09",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00011959997937083244,
+          "generation": null
+        },
+        {
+          "id": "G-10",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00017159990966320038,
+          "generation": null
+        },
+        {
+          "id": "G-11",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00024800002574920654,
+          "generation": null
+        },
+        {
+          "id": "G-12",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002554000820964575,
+          "generation": null
+        },
+        {
+          "id": "G-13",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002641999162733555,
+          "generation": null
+        },
+        {
+          "id": "G-14",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00012310012243688107,
+          "generation": null
+        },
+        {
+          "id": "G-15",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001789000816643238,
+          "generation": null
+        },
+        {
+          "id": "G-16",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 8.430005982518196e-05,
+          "generation": null
+        },
+        {
+          "id": "G-17",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002598999999463558,
+          "generation": null
+        },
+        {
+          "id": "G-18",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "it_manual.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00014539994299411774,
+          "generation": null
+        },
+        {
+          "id": "G-19",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00013489997945725918,
+          "generation": null
+        },
+        {
+          "id": "G-20",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 0.00037180003710091114,
+          "generation": null
+        },
+        {
+          "id": "G-21",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "finance_processes.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00018910015933215618,
+          "generation": null
+        },
+        {
+          "id": "G-22",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00013660010881721973,
+          "generation": null
+        },
+        {
+          "id": "G-23",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.0001362999901175499,
+          "generation": null
+        },
+        {
+          "id": "G-24",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001799999736249447,
+          "generation": null
+        },
+        {
+          "id": "G-25",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00021410011686384678,
+          "generation": null
+        },
+        {
+          "id": "G-26",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001471000723540783,
+          "generation": null
+        },
+        {
+          "id": "G-27",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.3333333333333333
+          },
+          "retrieval_latency_s": 0.00020579993724822998,
+          "generation": null
+        },
+        {
+          "id": "G-28",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.00018800003454089165,
+          "generation": null
+        },
+        {
+          "id": "G-29",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0003095001447945833,
+          "generation": null
+        },
+        {
+          "id": "G-30",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00017930008471012115,
+          "generation": null
+        },
+        {
+          "id": "G-31",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00023629982024431229,
+          "generation": null
+        },
+        {
+          "id": "G-32",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.000296400161460042,
+          "generation": null
+        },
+        {
+          "id": "G-33",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_2",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001900999341160059,
+          "generation": null
+        },
+        {
+          "id": "G-34",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00012360000982880592,
+          "generation": null
+        },
+        {
+          "id": "G-35",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 5.450006574392319e-05,
+          "generation": null
+        },
+        {
+          "id": "G-36",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 5.250005051493645e-05,
+          "generation": null
+        },
+        {
+          "id": "G-37",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 4.12999652326107e-05,
+          "generation": null
+        },
+        {
+          "id": "G-38",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "it_manual.md_5",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 4.0800077840685844e-05,
+          "generation": null
+        },
+        {
+          "id": "G-39",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "hr_policies.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00035470002330839634,
+          "generation": null
+        },
+        {
+          "id": "G-40",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00023410003632307053,
+          "generation": null
+        },
+        {
+          "id": "G-41",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002305000089108944,
+          "generation": null
+        },
+        {
+          "id": "G-42",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002633999101817608,
+          "generation": null
+        },
+        {
+          "id": "G-43",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "it_manual.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00020079989917576313,
+          "generation": null
+        }
+      ]
+    },
+    "fixed": {
+      "retrieval": {
+        "precision": 0.3157894736842105,
+        "recall": 0.8447368421052632,
+        "hit_rate": 0.8947368421052632,
+        "mrr": 0.7521929824561403,
+        "n": 38
+      },
+      "retrieval_by_type": {
+        "directa": {
+          "precision": 0.32142857142857145,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "sinonimo": {
+          "precision": 0.28125,
+          "recall": 0.75,
+          "hit_rate": 0.75,
+          "mrr": 0.625,
+          "n": 8
+        },
+        "cruza_documentos": {
+          "precision": 0.45,
+          "recall": 0.62,
+          "hit_rate": 1.0,
+          "mrr": 0.7,
+          "n": 5
+        },
+        "distractor": {
+          "precision": 0.25,
+          "recall": 0.8333333333333334,
+          "hit_rate": 0.8333333333333334,
+          "mrr": 0.5902777777777778,
+          "n": 12
+        },
+        "parcial": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "termino_exacto": {
+          "precision": 0.4375,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 4
+        }
+      },
+      "generation": null,
+      "per_question": [
+        {
+          "id": "G-01",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00023820018395781517,
+          "generation": null
+        },
+        {
+          "id": "G-02",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.00019589997828006744,
+          "generation": null
+        },
+        {
+          "id": "G-03",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_6",
+            "finance_processes.md_0",
+            "it_manual.md_5",
+            "finance_processes.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "it_manual.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0005344999954104424,
+          "generation": null
+        },
+        {
+          "id": "G-04",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00015520001761615276,
+          "generation": null
+        },
+        {
+          "id": "G-05",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "it_manual.md_7",
+            "finance_processes.md_1",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 6.29001297056675e-05,
+          "generation": null
+        },
+        {
+          "id": "G-06",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.0001960000954568386,
+          "generation": null
+        },
+        {
+          "id": "G-07",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [],
+          "expected_ids": [
+            "it_manual.md_2",
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 4.939991049468517e-05,
+          "generation": null
+        },
+        {
+          "id": "G-08",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "it_manual.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 0.0001976999919861555,
+          "generation": null
+        },
+        {
+          "id": "G-09",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 8.239992894232273e-05,
+          "generation": null
+        },
+        {
+          "id": "G-10",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "hr_policies.md_6",
+            "finance_processes.md_1",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00015580002218484879,
+          "generation": null
+        },
+        {
+          "id": "G-11",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_6",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002327000256627798,
+          "generation": null
+        },
+        {
+          "id": "G-12",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_6",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002148000057786703,
+          "generation": null
+        },
+        {
+          "id": "G-13",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_7",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002455997746437788,
+          "generation": null
+        },
+        {
+          "id": "G-14",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00012240000069141388,
+          "generation": null
+        },
+        {
+          "id": "G-15",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_6",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00017980020493268967,
+          "generation": null
+        },
+        {
+          "id": "G-16",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001235001254826784,
+          "generation": null
+        },
+        {
+          "id": "G-17",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_7",
+            "it_manual.md_0",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [
+            "it_manual.md_6",
+            "it_manual.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.000238100066781044,
+          "generation": null
+        },
+        {
+          "id": "G-18",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_6",
+            "finance_processes.md_7",
+            "it_manual.md_2"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001471999567002058,
+          "generation": null
+        },
+        {
+          "id": "G-19",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001517001073807478,
+          "generation": null
+        },
+        {
+          "id": "G-20",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "hr_policies.md_7",
+            "hr_policies.md_6",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 0.00034529995173215866,
+          "generation": null
+        },
+        {
+          "id": "G-21",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "hit": false,
+            "rr": 0.0
+          },
+          "retrieval_latency_s": 0.00024039996787905693,
+          "generation": null
+        },
+        {
+          "id": "G-22",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00014490005560219288,
+          "generation": null
+        },
+        {
+          "id": "G-23",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "finance_processes.md_5",
+            "finance_processes.md_3"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.3333333333333333
+          },
+          "retrieval_latency_s": 0.00015490013174712658,
+          "generation": null
+        },
+        {
+          "id": "G-24",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_2",
+            "hr_policies.md_7",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.00021070009097456932,
+          "generation": null
+        },
+        {
+          "id": "G-25",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_7",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00022789998911321163,
+          "generation": null
+        },
+        {
+          "id": "G-26",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00015350012108683586,
+          "generation": null
+        },
+        {
+          "id": "G-27",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_6",
+            "it_manual.md_2",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.25
+          },
+          "retrieval_latency_s": 0.00021700002253055573,
+          "generation": null
+        },
+        {
+          "id": "G-28",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_7",
+            "finance_processes.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.00019409996457397938,
+          "generation": null
+        },
+        {
+          "id": "G-29",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_6",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 0.6666666666666666,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.0003872998058795929,
+          "generation": null
+        },
+        {
+          "id": "G-30",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.0002532999496906996,
+          "generation": null
+        },
+        {
+          "id": "G-31",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_7",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.0003233000170439482,
+          "generation": null
+        },
+        {
+          "id": "G-32",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_6",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0003032002132385969,
+          "generation": null
+        },
+        {
+          "id": "G-33",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_6",
+            "hr_policies.md_5",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001789000816643238,
+          "generation": null
+        },
+        {
+          "id": "G-34",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00012149987742304802,
+          "generation": null
+        },
+        {
+          "id": "G-35",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 5.710008554160595e-05,
+          "generation": null
+        },
+        {
+          "id": "G-36",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 5.179992876946926e-05,
+          "generation": null
+        },
+        {
+          "id": "G-37",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_2",
+            "finance_processes.md_3"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 4.440010525286198e-05,
+          "generation": null
+        },
+        {
+          "id": "G-38",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "it_manual.md_7",
+            "finance_processes.md_1",
+            "it_manual.md_6",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 4.469999112188816e-05,
+          "generation": null
+        },
+        {
+          "id": "G-39",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.00045900000259280205,
+          "generation": null
+        },
+        {
+          "id": "G-40",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "hr_policies.md_3",
+            "it_manual.md_1",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_1",
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0002506999298930168,
+          "generation": null
+        },
+        {
+          "id": "G-41",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_5",
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.0001992001198232174,
+          "generation": null
+        },
+        {
+          "id": "G-42",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_2",
+            "it_manual.md_4",
+            "finance_processes.md_7"
+          ],
+          "expected_ids": [
+            "it_manual.md_3",
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00024809991009533405,
+          "generation": null
+        },
+        {
+          "id": "G-43",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.00011750007979571819,
+          "generation": null
+        }
+      ]
+    }
+  }
+}
