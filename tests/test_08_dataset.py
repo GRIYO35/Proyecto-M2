@@ -3,7 +3,7 @@
 Formato de cada línea:
 {
   "id": "G-01",
-  "tipo": "directa" | "sinonimo" | "termino_exacto" | "cruza_documentos" | "distractor" | "fuera_de_alcance",
+  "tipo": "directa" | "sinonimo" | "termino_exacto" | "cruza_documentos" | "distractor" | "parcial" | "fuera_de_alcance",
   "pregunta": "...",
   "evidencia": [["texto copiado del corpus", "alternativa"], ...],   # [] si fuera_de_alcance
   "respuesta_referencia": "...",
@@ -15,6 +15,10 @@ Formato de cada línea:
 `chunks_esperados` se COMPLETA con `python -m evals.label_chunks` a partir de la evidencia
 (un chunk es esperado si contiene completa alguna alternativa de alguna pieza).
 Si cambiás parámetros de chunking, volvé a correr el etiquetador.
+
+"parcial": la documentación responde sólo una parte. Tiene evidencia de la parte que sí está,
+fuera_de_alcance=false, y hard_negative describe lo que falta o lo que confunde. Si el sistema
+la rechaza, el runner lo cuenta como rechazo indebido.
 """
 from collections import Counter
 
@@ -23,7 +27,7 @@ import pytest
 from conftest import DATASET_PATH, STRATEGIES, load_dataset, normalize
 
 MIN_BY_TYPE = {"directa": 3, "sinonimo": 4, "termino_exacto": 3,
-               "cruza_documentos": 3, "distractor": 3, "fuera_de_alcance": 3}
+               "cruza_documentos": 3, "distractor": 3, "parcial": 2, "fuera_de_alcance": 3}
 REQUIRED = {"id", "tipo", "pregunta", "evidencia", "respuesta_referencia", "hechos_clave",
             "hard_negative", "fuera_de_alcance", "chunks_esperados"}
 

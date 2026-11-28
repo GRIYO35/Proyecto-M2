@@ -61,7 +61,9 @@ Suite completa offline: `pytest -m "not final"`. Los `integration` se saltean so
 - Proponé ≥27 preguntas (margen sobre 25) en `evals/dataset.jsonl` cubriendo: directa (≥3), sinonimo (≥4),
   termino_exacto (≥3: ExpenseHub, #people-avisos, CISO, USD 2000…), cruza_documentos (≥3: capacitación HR↔Finance,
   robo de notebook en viaje IT↔Finance, bono y home office HR↔Finance…), distractor (≥3: licencias parecidas,
-  umbrales de compras, plazos 48h/24h/4h…), fuera_de_alcance (≥3, con vocabulario que SÍ aparece en el corpus).
+  umbrales de compras, plazos 48h/24h/4h…), parcial (≥2: la documentación responde sólo una parte;
+  evidencia de lo que sí está y hard_negative con lo que falta o confunde), fuera_de_alcance (≥3, con
+  vocabulario que SÍ aparece en el corpus).
 - `evidencia` = texto COPIADO textual del corpus (una oración/ítem por pieza), con alternativas si hace falta.
 - `chunks_esperados` NO se escribe a mano: `python -m evals.label_chunks` lo completa desde la evidencia para
   cada estrategia (reescribe el jsonl). Volver a correrlo si cambian los parámetros de chunking.
