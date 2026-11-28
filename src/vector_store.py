@@ -6,13 +6,21 @@ metadata de la colección y se validan al consultar: mezclar modelos no da error
 sólo resultados basura.
 """
 
+import logging
 import warnings
 from pathlib import Path
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
 
+log = logging.getLogger("vector_store")
+
 SPACE = "cosine"
+# Candidatos que explora HNSW al consultar. Con 18-24 chunks por colección, 100 hace la búsqueda
+# exacta en la práctica. Es el default de Chroma 1.5.9, pero se fija explícito para no depender de él.
+# Se aplica al crear la colección (cambiarlo requiere --reset).
+EF_SEARCH = 100
+HNSW_CONFIG = {"space": SPACE, "ef_search": EF_SEARCH}
 
 
 class IndexNotFoundError(RuntimeError):
@@ -86,7 +94,7 @@ class VectorStore:
             self.check_embedder(embedder)
         col = self._client.get_or_create_collection(
             self.name,
-            configuration={"hnsw": {"space": SPACE}},
+            configuration={"hnsw": dict(HNSW_CONFIG)},
             embedding_function=None,
             metadata={"strategy": self.strategy, "embedding_model": embedder.model_name, "embedding_dim": embedder.dim},
         )
@@ -122,10 +130,11 @@ class VectorStore:
         with warnings.catch_warnings():
             # Chroma avisa "legacy embedding function config" porque usamos embedding_function=None (a propósito)
             warnings.simplefilter("ignore", DeprecationWarning)
-            space = (col.configuration or {}).get("hnsw", {}).get("space", SPACE)
+            hnsw = (col.configuration or {}).get("hnsw", {})
         return {
             "strategy": meta.get("strategy", self.strategy),
-            "space": space,
+            "space": hnsw.get("space", SPACE),
+            "ef_search": hnsw.get("ef_search"),
             "embedding_model": meta.get("embedding_model"),
             "embedding_dim": meta.get("embedding_dim"),
             "count": col.count(),
@@ -154,7 +163,9 @@ class VectorStore:
             n: cantidad de resultados (se recorta a los chunks disponibles).
 
         Returns:
-            Lista de (chunk_id, similitud coseno = 1 - distancia), de mayor a menor.
+            Lista de (chunk_id, similitud coseno = 1 - distancia), de mayor a menor y sin
+            repetidos. Si Chroma devuelve algo desordenado, repetido o incompleto, se corrige
+            el orden y los repetidos, y se deja un warning con el detalle.
 
         Raises:
             EmbeddingMismatchError: si la dimensión del vector no es la del índice.
@@ -167,7 +178,25 @@ class VectorStore:
         if n == 0:
             return []
         res = col.query(query_embeddings=[vector], n_results=n, include=["distances"])
-        return [(cid, 1.0 - dist) for cid, dist in zip(res["ids"][0], res["distances"][0])]
+        raw = [(cid, 1.0 - dist) for cid, dist in zip(res["ids"][0], res["distances"][0])]
+
+        best: dict[str, float] = {}
+        for cid, sim in raw:  # si un id viene repetido, se queda con su mejor similitud
+            best[cid] = max(sim, best.get(cid, float("-inf")))
+        clean = sorted(best.items(), key=lambda x: (-x[1], x[0]))
+
+        sims = [s for _, s in raw]
+        problems = []
+        if len(raw) < n:
+            problems.append("incompleto")
+        if len(best) < len(raw):
+            problems.append("duplicados")
+        if sims != sorted(sims, reverse=True):
+            problems.append("desordenado")
+        if problems:
+            log.warning("Chroma devolvió un resultado %s en '%s': pedidos=%d recibidos=%d únicos=%d ids=%s",
+                        "/".join(problems), self.name, n, len(raw), len(best), [c for c, _ in raw])
+        return clean
 
     def get_all(self) -> list[dict]:
         """Todos los chunks (para BM25 y para armar el contexto), en orden de documento.

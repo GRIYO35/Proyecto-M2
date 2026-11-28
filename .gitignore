@@ -21,3 +21,6 @@ _legacy_m1_rag/
 
 # Caché del runner (respuestas y veredictos del juez): se regenera con --no-cache
 evals/cache/
+
+# Reporte de pytest (aserciones completas para diagnosticar fallas intermitentes)
+.pytest-report.xml
