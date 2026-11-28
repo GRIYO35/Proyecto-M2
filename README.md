@@ -356,6 +356,13 @@ Recall@4 de la ganadora: 1.00 (objetivo ≥ 0.90 ✅). La latencia **incluye las
 corrida hubo varios "Connection error" recuperados con backoff; la respuesta más lenta tardó 11.2 s (G-28, `structure`). **Costo de la corrida completa** (43
 preguntas × 2 estrategias, generación + juez): ≈ **USD 0.07**. Una consulta con la CLI: ≈ USD 0.0005 y 2–4 s.
 
+**Reproducibilidad.** Los números oficiales son los de `evals/results/latest.json` (corrida del 2026-11-28,
+12:07 UTC, commiteada en `501b867`). Una corrida desde cero en un clon limpio (fase 11, sin caché) dio retrieval
+idéntico y los mismos hechos clave, citas y rechazos; la faithfulness cambió menos de lo que vale una respuesta
+(structure 0.97 → 0.96, fixed 0.93 → 0.95). **Ni el juez ni el generador son deterministas**: gpt-4.1-mini con
+`temperature=0` redactó distinto 11 de las 43 respuestas de `structure` (mismos datos, otra redacción), y el juez
+cambió el veredicto de 2. La decisión de la sección 5 no cambia.
+
 ### Calibración del juez
 
 10 respuestas (35 afirmaciones) revisadas por Marcos ([`docs/calibracion_juez.md`](docs/calibracion_juez.md)):
