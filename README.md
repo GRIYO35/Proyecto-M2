@@ -323,6 +323,8 @@ como `parcial`, un tipo que se agregó al contrato) y **congeladas** antes de la
 |---|---|---|---|---|---|---|
 | 7 | 8 | 4 | 5 | 12 | 2 | 5 |
 
+Después de congelado, se corrigió sólo el texto de referencia de G-30 en la revisión final de Marcos; no afecta métricas. La tabla de revisión completa está en [`docs/revision_dataset.md`](docs/revision_dataset.md).
+
 - La **evidencia** de cada pregunta es el **fragmento mínimo y único** del corpus que la responde (ej. "al menos
   15 días de anticipación"), una pieza por dato. Con la línea completa, `fixed` perdería por construcción del
   dataset (corta oraciones largas) y no por retrieval.
@@ -415,6 +417,7 @@ afirmaciones sobre conceptos que el contexto no nombra.
   que el RAG pueda resolver.
 - **Métricas por texto:** `hechos_clave` busca el dato literal ("15 días de anticipación"); una paráfrasis
   correcta ("dos semanas antes") cuenta como faltante.
+- **Mejora futura — derivar en lugar de sólo abstenerse:** Cuando la documentación no tiene la respuesta (o la tiene parcial), el asistente podría derivar al área responsable (People, IT o Finance) en lugar de sólo abstenerse. No se implementó para no cambiar el prompt después de medir.
 
 ## 12. Prompts versionados
 
@@ -447,7 +450,7 @@ src/           config.py · embeddings.py · vector_store.py · lexical.py · hy
                generation.py · llm.py · service.py · main.py (CLI de consulta)
 prompts/       generation.yaml · judge_groundedness.yaml
 evals/         dataset.jsonl · label_chunks.py · metrics.py · runner.py · results/*.json
-docs/          criterios_fase10.md · calibracion_juez.md · ejemplos/*.json
+docs/          criterios_fase10.md · calibracion_juez.md · revision_dataset.md · ejemplos/*.json
 data/corpus/   los 3 documentos (data/chroma/ se genera con la ingesta y no se versiona)
 tests/         contratos por fase + tests propios
 ```
