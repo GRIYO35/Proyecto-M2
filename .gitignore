@@ -16,8 +16,6 @@ data/chroma/
 Thumbs.db
 .DS_Store
 
-# Referencia temporal: RAG previo hecho en Proyecto-M1 (se borra al terminar la fase 11)
-_legacy_m1_rag/
 
 # Caché del runner (respuestas y veredictos del juez): se regenera con --no-cache
 evals/cache/
