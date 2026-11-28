@@ -454,10 +454,38 @@ tests/         contratos por fase + tests propios
 
 ## 15. Uso de IA
 
-> **Pendiente: lo escribe Marcos con sus palabras.** Preguntas guía:
->
-> - ¿Qué le pediste a la IA (Claude Code y la IA que armó los tests), y con qué nivel de detalle?
-> - ¿Qué decidiste vos? (estrategias, criterios de la fase 10, revisión del golden, tipo `parcial`, no hacer prompt v3…)
-> - ¿Qué corregiste de lo que propuso la IA? (G-03, G-24, G-39 del dataset; veredictos del juez en la calibración…)
-> - ¿Qué tests escribiste primero y cómo guiaron el desarrollo?
-> - ¿Qué aprendiste?
+### Cómo trabajé
+Usé dos herramientas con roles distintos:
+- **Claude (Cowork)**, en un proyecto con el material del módulo, para diseñar la arquitectura, escribir los contratos y los tests de cada fase, revisar cada entrega y redactar las instrucciones para la otra IA.
+- **Claude Code**, para implementar el código dentro del repo.
+
+Mi rol fue el de arquitecto y QA: definir qué se construye y cómo se valida, tomar las decisiones y revisar los resultados contra el corpus. Prácticamente no escribí código a mano; lo leí, lo entendí y lo aprobé o lo mandé a corregir.
+
+### Tests primero
+Antes de que existiera una línea de código, armé con Claude una suite de tests dividida en 10 fases, con el contrato de cada módulo (funciones, firmas, formatos) escrito en el docstring de cada test. Claude Code tenía prohibido modificar esos tests: si uno le parecía mal, tenía que frenar, explicar por qué y esperar mi decisión. Al cerrar cada fase corría todos los tests anteriores, hacía un commit y esperaba mi OK.
+
+Esta metodología atrapó errores reales, incluidos errores de la propia IA:
+- El test de "preguntas que cruzan documentos" frenó una corrección del dataset que había propuesto Claude (Cowork) y yo había aprobado en G-03: al sacar una pieza de evidencia, la pregunta dejaba de cruzar IT y Finance. Claude Code frenó, explicó el problema y propuso agregar una pieza de Finance.
+- Clonar el repo limpio en otra carpeta hizo fallar dos tests que dependían de una librería instalada sólo en el entorno de desarrollo (snowballstemmer).
+- Un test intermitente de la búsqueda vectorial llevó a blindar `VectorStore.query` y a registrar el error completo en un XML para poder diagnosticarlo.
+
+### Decisiones que tomé yo
+- **Entregar el M2 en un repo propio.** Había una versión anterior del RAG sin commitear dentro del repo del M1. La saqué de ahí para no alterar la entrega del M1 (quedó respaldada en una rama local) y la usé sólo como referencia.
+- **Revisión del golden dataset.** Revisé las 43 preguntas contra el corpus y corregí G-03 (la pregunta no coincidía con la evidencia), G-24 y G-39. En G-24 mi primera lectura fue "aprobación del VP o del Manager"; al volver al documento vi que la política exige las dos, y que justamente ahí está el distractor.
+- **Criterios antes de medir.** Los criterios para elegir la estrategia de chunking, la búsqueda híbrida y el stemming quedaron escritos y commiteados antes de correr los evals con las APIs reales.
+- **No cambiar el prompt después de ver los resultados.** Las fallas de G-33 y G-34 quedaron como limitación documentada, en lugar de hacer una v3 del prompt a medida del dataset.
+- **Calibración del juez.** Marqué a mano 35 afirmaciones del juez. En G-34 mi primera reacción fue que el bono sí podía coincidir con el aguinaldo por cómo se paga en Argentina; busqué la ley (Ley 27.073: vencimientos el 30/06 y el 18/12) y entendí que eso no importa para la métrica: la faithfulness mide sólo contra el contexto, y el contexto no menciona el aguinaldo. También detecté una ambigüedad real de la política: si el tope de $25,000 en viajes es por día o por comida.
+
+### Qué corregí o rechacé de lo que propusieron las IAs
+- De Claude (Cowork): una estimación de chunks que no coincidía con la realidad (27 estimados, 24 reales), y un commit de destino equivocado para limpiar el repo del M1 (638e648 en lugar de la entrega, 655b76c). Claude Code lo detectó antes de tocar nada y confirmé el correcto.
+- De Claude Code: un borrador de criterios de decisión armado por su cuenta; lo reemplacé por los criterios definidos antes de medir.
+
+### Prompts principales
+Los prompts del sistema (generación y juez) están versionados en `prompts/`. Para el desarrollo, los pedidos a Claude Code fueron por fase: el contrato a cumplir, las decisiones ya tomadas, qué mostrar al terminar y qué no tocar sin mi OK (tests, dataset congelado, push).
+
+### Qué aprendí
+- Un RAG se evalúa por etapas: si el retrieval no trae la evidencia, ningún prompt lo arregla.
+- La faithfulness no es correctitud: un modelo puede acertar con conocimiento propio y eso, con datos de la empresa, es inventar.
+- Etiquetar el dataset por evidencia textual, y no por id de chunk, es lo que permite comparar estrategias de chunking con la misma regla.
+- Un LLM como juez también se equivoca y hay que calibrarlo; y ni el generador ni el juez son deterministas, aun con temperature 0.
+- Las decisiones se toman con criterios escritos antes de ver los números.
