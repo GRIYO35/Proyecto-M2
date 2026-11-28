@@ -65,7 +65,7 @@ class HybridRetriever:
             embedder: el mismo modelo con que se indexó.
             candidates: cuántos resultados trae cada buscador antes de fusionar.
             rrf_k: constante de RRF.
-            stem: BM25 con stemming (experimento de la fase 10; apagado por defecto).
+            stem: BM25 con stemming (experimento descartado, ver README §6; apagado por defecto).
 
         Raises:
             IndexNotFoundError: si no existe la colección.

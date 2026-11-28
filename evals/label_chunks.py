@@ -99,7 +99,7 @@ def _cell(text: str) -> str:
 
 
 def revision_table(rows: list[dict]) -> str:
-    """Tabla de revisión del dataset para Marcos (una fila por pregunta)."""
+    """Tabla para la revisión humana del dataset (una fila por pregunta)."""
     head = ("| id | origen | tipo | pregunta | evidencia (piezas) | hechos_clave | hard_negative | "
             "respuesta_referencia | chunks structure | chunks fixed | OK/corrección (Marcos) |\n"
             "|---|---|---|---|---|---|---|---|---|---|---|")

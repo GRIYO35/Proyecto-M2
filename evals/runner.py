@@ -93,7 +93,7 @@ class Cache:
 
 
 # ------------------------------------------------------------------ por pregunta
-def _generate(q: dict, chunks: list, strategy: str, llm, prompt: dict, cache: Cache, base_key: dict) -> dict:
+def _generate(q: dict, chunks: list, llm, prompt: dict, cache: Cache, base_key: dict) -> dict:
     """Genera (o lee de caché) la respuesta de una pregunta."""
     key = Cache.key(kind="gen", **base_key, prompt=prompt["version"], model=_model_name(llm))
     cached = cache.get("generation", key)
@@ -159,7 +159,7 @@ def evaluate_question(q: dict, strategy: str, retriever: HybridRetriever, top_k:
     base_key = {"question": q["pregunta"], "strategy": strategy, "mode": mode, "top_k": top_k,
                 "retrieved": rec["retrieved_ids"]}
     try:
-        gen = _generate(q, chunks, strategy, llm, prompts["generation"], cache, base_key)
+        gen = _generate(q, chunks, llm, prompts["generation"], cache, base_key)
     except Exception as e:  # un fallo de red no tiene que tirar la corrida entera
         log.error("%s [%s] generación falló: %s", q["id"], strategy, e)
         rec["generation"] = {"error": f"{type(e).__name__}: {e}", "refusal": False}
@@ -249,7 +249,7 @@ def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = D
         skip_generation: sólo retrieval (sin llamadas a LLM).
         mode: "hybrid" | "vector" | "lexical".
         cache_dir: carpeta de caché; None = sin caché.
-        stem: BM25 con stemming (experimento de la fase 10).
+        stem: BM25 con stemming (experimento descartado, ver README §6).
 
     Returns:
         {"config": {...}, "results": {estrategia: {retrieval, retrieval_by_type, generation, per_question}}}.
@@ -297,6 +297,15 @@ def run_evals(strategies: list[str], top_k: int, *, dataset_path: Path | str = D
     return report
 
 
+def _cell(key: str, value) -> str:
+    """Formato de una celda de la tabla de generación: enteros tal cual, costos con 5 decimales."""
+    if value is None:
+        return "—"
+    if isinstance(value, int):
+        return str(value)
+    return f"{value:.5f}" if "cost" in key else f"{value:.2f}"
+
+
 def format_summary(report: dict) -> str:
     """Tabla resumen (markdown) para stdout."""
     fmt = lambda v: "—" if v is None else f"{v:.2f}"
@@ -317,8 +326,7 @@ def format_summary(report: dict) -> str:
         lines += ["", "| generación | " + " | ".join(report["results"]) + " |", "|---|" + "---|" * len(report["results"])]
         for k in keys:
             vals = [r["generation"].get(k) if r["generation"] else None for r in report["results"].values()]
-            cell = lambda v: "—" if v is None else (str(v) if isinstance(v, int) else (f"{v:.5f}" if "cost" in k else f"{v:.2f}"))
-            lines.append(f"| {k} | " + " | ".join(cell(v) for v in vals) + " |")
+            lines.append(f"| {k} | " + " | ".join(_cell(k, v) for v in vals) + " |")
     return "\n".join(lines)
 
 

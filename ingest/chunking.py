@@ -17,8 +17,8 @@ from functools import lru_cache
 import tiktoken
 
 from ingest.corpus import Document
+from src.config import STRATEGIES  # fuente única; se re-exporta acá
 
-STRATEGIES = ("fixed", "structure")
 ENCODING = "cl100k_base"
 DEFAULT_PARAMS: dict[str, dict[str, int]] = {
     "fixed": {"size": 120, "overlap": 30},

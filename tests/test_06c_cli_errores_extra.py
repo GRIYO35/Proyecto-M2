@@ -1,6 +1,6 @@
 """Fase 11 · Tests propios: la CLI sale con exit 4 y mensaje claro si se agotan los reintentos.
 
-Caso real de la fase 11: en un clon limpio la red cortó la conexión con OpenAI al embeber la pregunta; la
+Caso real: en un clon limpio la red cortó la conexión con OpenAI al embeber la pregunta; la
 excepción del SDK no estaba tipada y la CLI terminaba con traceback y exit 1 en lugar de exit 4.
 Los clientes de OpenAI se simulan: siempre fallan con "Connection error" (sin red).
 """

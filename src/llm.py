@@ -1,8 +1,7 @@
 """Clientes de LLM con una interfaz mínima: `.generate(system, user) -> str`.
 
 Providers: openai, anthropic y fake (determinista, sin red). Los reintentos con backoff
-exponencial están acá, una sola vez, igual que en el Proyecto M1 (los SDK se crean con
-max_retries=0): la red tira "Connection error" seguido y un reintento con espera lo resuelve.
+exponencial están acá, una sola vez (los SDK se crean con max_retries=0): la red tira "Connection error" seguido y un reintento con espera lo resuelve.
 
 Cada llamada queda registrada en `.calls_log` (tokens, latencia, intentos, costo) para que
 el servicio la ponga en `meta` y el runner sume costos y latencias.
@@ -24,7 +23,8 @@ BACKOFF_BASE_S = 1.0      # esperas de 1, 2, 4 s (+ jitter)
 MAX_WAIT_S = 30.0         # tope, aunque Retry-After pida más
 TIMEOUT_S = 60.0
 
-# USD por millón de tokens (entrada, salida). Fuente: config/proveedores.yaml del Proyecto M1.
+# Precios de referencia (USD por millón de tokens) a noviembre de 2026; verificar en la página oficial de cada
+# proveedor. Tupla (entrada, salida).
 PRICES = {
     "gpt-4.1-mini": (0.40, 1.60),
     "claude-haiku-5-5": (0.10, 0.50),
@@ -194,7 +194,7 @@ class OpenAILLM(BaseLLM):
 class AnthropicLLM(BaseLLM):
     """Messages API de Anthropic.
 
-    Los modelos 5.5 no aceptan `temperature` distinto del default (400, visto en el M1):
+    Los modelos 5.5 no aceptan `temperature` distinto del default (la API responde 400):
     la variabilidad se acota con `effort` (low para generar, medium para juzgar).
     """
 

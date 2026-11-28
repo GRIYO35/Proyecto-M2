@@ -1,6 +1,6 @@
 """Fase 10 · Tests propios del experimento de stemming: el default no cambia.
 
-snowballstemmer es opcional (no está en requirements.txt: el stemming se descartó en la fase 10), así que
+snowballstemmer es opcional (no está en requirements.txt: el stemming se descartó, ver README §6), así que
 los tests que lo usan se saltean si no está instalado.
 """
 import pytest

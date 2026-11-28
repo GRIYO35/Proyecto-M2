@@ -50,7 +50,7 @@ def tokenize(text: str, stem: bool = False) -> list[str]:
     """Normaliza y parte un texto para BM25.
 
     Minúsculas, sin tildes, split por todo lo que no sea alfanumérico y sin stopwords.
-    Con `stem=True` (experimento de la fase 10) además reduce cada token a su raíz
+    Con `stem=True` (experimento descartado, ver README §6) además reduce cada token a su raíz
     ("enfermo"/"enfermedad" -> "enferm"); los tokens con dígitos no se tocan.
 
     Args:

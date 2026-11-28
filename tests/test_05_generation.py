@@ -17,7 +17,6 @@ Contrato:
             Si no hay chunks recuperados, no se llama al LLM: se devuelve REFUSAL_PHRASE.
 """
 import json
-from pathlib import Path
 
 import pytest
 

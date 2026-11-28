@@ -13,13 +13,12 @@ import json
 import logging
 import sys
 
+from src.config import STRATEGIES
 from src.embeddings import EmbeddingConfigError, EmbeddingUnavailableError
 from src.hybrid import MODES
 from src.llm import LLMConfigError, LLMUnavailableError
 from src.service import answer_question
 from src.vector_store import EmbeddingMismatchError, IndexNotFoundError
-
-STRATEGIES = ("fixed", "structure")
 
 
 def main(argv: list[str] | None = None) -> int:

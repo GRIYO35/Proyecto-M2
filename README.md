@@ -208,7 +208,7 @@ Aplicando los criterios escritos y commiteados **antes** de correr ([`docs/crite
    Gana `structure` sin necesidad de desempate.
 2. **Restricción de faithfulness:** la ganadora no puede tener más de 0.05 menos que la otra → 0.97 vs 0.93: cumple.
 3. **MRR** (desempate, no hizo falta): también `structure`, 0.95 vs 0.81. `fixed` deja la evidencia 2ª–4ª en 13
-   preguntas (`structure`, en 4) (sobre todo distractores: el chunk vecino que habla de otro plazo/monto le gana el primer puesto).
+   preguntas, `structure` en 4; sobre todo distractores: el chunk vecino que habla de otro plazo/monto le gana el primer puesto.
 4. **Por tipo:** `fixed` sólo pierde recall en **cruza_documentos** (G-03 0.60, G-32 0.50, G-39 0.33): sus
    chunks chicos de un mismo documento compiten entre sí y la pieza del segundo documento queda fuera del top-4.
    En el resto de los tipos empatan en recall y `structure` ordena mejor.
@@ -258,6 +258,8 @@ de las preguntas `sinonimo` y no baja el total.
 | structure léxica | 0.91 | 0.75 | 0.85 |
 | structure léxica **+ stem** | 0.93 | 0.75 | 0.88 |
 | fixed híbrida + stem (referencia) | 1.00 (vs 0.96) | 1.00 | 0.87 |
+
+(Corridas sin generación: `evals/results/stemming_hybrid.json` y `evals/results/stemming_lexical.json`.)
 
 **Descartado:** en la ganadora el recall de sinónimos ya era 1.00 y no puede subir; incluso en la léxica sola no
 cambia (los sinónimos de este dataset son otras palabras, no flexiones: "2FA"/"MFA", "compu"/"equipo"). Snowball
@@ -359,7 +361,7 @@ corrida hubo varios "Connection error" recuperados con backoff; la respuesta má
 preguntas × 2 estrategias, generación + juez): ≈ **USD 0.07**. Una consulta con la CLI: ≈ USD 0.0005 y 2–4 s.
 
 **Reproducibilidad.** Los números oficiales son los de `evals/results/latest.json` (corrida del 2026-11-28,
-12:07 UTC, commiteada en `501b867`). Una corrida desde cero en un clon limpio (fase 11, sin caché) dio retrieval
+12:07 UTC, commiteada en `501b867`). Una corrida desde cero en un clon limpio (verificación de entrega, sin caché) dio retrieval
 idéntico y los mismos hechos clave, citas y rechazos; la faithfulness cambió menos de lo que vale una respuesta
 (structure 0.97 → 0.96, fixed 0.93 → 0.95). **Ni el juez ni el generador son deterministas**: gpt-4.1-mini con
 `temperature=0` redactó distinto 11 de las 43 respuestas de `structure` (mismos datos, otra redacción), y el juez
@@ -435,6 +437,7 @@ configuración de cada corrida de evals.
 Metodología TDD: los tests de `tests/test_0N_*.py` son la especificación (contratos de módulos y firmas) y se
 escribieron antes del código; los `test_0Nb_*_extra.py` son tests propios agregados en cada fase (bordes del
 rechazo y las citas, reintentos con red simulada, caché del juez, Chroma devolviendo resultados raros).
+El proceso completo (fases, reglas y comandos) está en [`docs/proceso_tdd.md`](docs/proceso_tdd.md).
 
 ```bash
 pytest -m "not final" --junitxml=.pytest-report.xml   # suite offline (providers fake, sin red)
@@ -450,7 +453,7 @@ src/           config.py · embeddings.py · vector_store.py · lexical.py · hy
                generation.py · llm.py · service.py · main.py (CLI de consulta)
 prompts/       generation.yaml · judge_groundedness.yaml
 evals/         dataset.jsonl · label_chunks.py · metrics.py · runner.py · results/*.json
-docs/          criterios_fase10.md · calibracion_juez.md · revision_dataset.md · ejemplos/*.json
+docs/          proceso_tdd.md · criterios_fase10.md · calibracion_juez.md · revision_dataset.md · ejemplos/*.json
 data/corpus/   los 3 documentos (data/chroma/ se genera con la ingesta y no se versiona)
 tests/         contratos por fase + tests propios
 ```

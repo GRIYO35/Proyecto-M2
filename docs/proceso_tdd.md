@@ -1,4 +1,9 @@
-# CLAUDE.md — Proyecto M2: Nubbix Assist (RAG con búsqueda híbrida)
+# Proceso TDD — Proyecto M2: Nubbix Assist (RAG con búsqueda híbrida)
+
+> **Documento de proceso.** Es la especificación que guió el desarrollo con Claude Code (TDD por fases): estaba
+> en la raíz del repo como `CLAUDE.md` y se movió acá al cerrar el proyecto, para que no siga actuando como
+> instrucción. Se conserva tal como se usó; las líneas **Estado final** marcan lo que cambió. Las decisiones
+> finales y los resultados están en el [README](../README.md).
 
 ## Contexto
 Proyecto integrador del Módulo 2 del curso de AI Engineering. Marcos define arquitectura, contratos y tests;
@@ -57,6 +62,10 @@ Suite completa offline: `pytest -m "not final"`. Los `integration` se saltean so
 - **Config por env:** `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, `LLM_PROVIDER`, `LLM_MODEL`, `JUDGE_MODEL`,
   `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CHROMA_DIR=data/chroma`, `STRATEGY` (la ganadora), `TOP_K=4`.
 
+> **Estado final:** `fixed` 120/30 dio **24 chunks** (no ~27). Generación con `gpt-4.1-mini` y `temperature=0`;
+> el juez es **`claude-haiku-5-5`** (otra familia que el generador), configurable con `JUDGE_PROVIDER`/`JUDGE_MODEL`,
+> y sin `temperature` (los modelos 5.5 de Anthropic no la aceptan: se usa `effort`).
+
 ## Fase 8 — Golden dataset (importante)
 - Proponé ≥27 preguntas (margen sobre 25) en `evals/dataset.jsonl` cubriendo: directa (≥3), sinonimo (≥4),
   termino_exacto (≥3: ExpenseHub, #people-avisos, CISO, USD 2000…), cruza_documentos (≥3: capacitación HR↔Finance,
@@ -69,6 +78,9 @@ Suite completa offline: `pytest -m "not final"`. Los `integration` se saltean so
   cada estrategia (reescribe el jsonl). Volver a correrlo si cambian los parámetros de chunking.
 - Después de generarlo, **mostrale a Marcos una tabla id / tipo / pregunta / evidencia** y esperá su revisión.
   La consigna exige que él valide cada etiqueta.
+
+> **Estado final:** el tipo **`parcial`** no estaba en la versión inicial del contrato: se agregó durante la revisión
+> del dataset (cambio autorizado del test). El golden quedó en 43 preguntas.
 
 ## Fase 10 — Comparación y README
 1. `python -m ingest.ingest --strategy all --reset`
@@ -85,3 +97,5 @@ Suite completa offline: `pytest -m "not final"`. Los `integration` se saltean so
 ## Extra credit (sólo después de la Fase 11 y con OK de Marcos)
 Re-ranking con cross-encoder (`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`) o multi-query: medir delta de
 métricas y latencia p50/p95 contra el pipeline base, con criterios escritos antes de correr.
+
+> **Estado final:** no se hizo.
