@@ -25,6 +25,7 @@ class Settings:
         embedding_model: nombre del modelo de embeddings.
         llm_provider: "openai" | "anthropic" | "fake".
         llm_model: modelo de generación.
+        judge_provider: "anthropic" | "openai" | "fake" (otra familia que el generador: evita autoevaluación).
         judge_model: modelo del juez de groundedness.
         chroma_dir: carpeta del índice persistente (absoluta).
         strategy: estrategia de chunking por defecto al consultar.
@@ -35,6 +36,7 @@ class Settings:
     embedding_model: str
     llm_provider: str
     llm_model: str
+    judge_provider: str
     judge_model: str
     chroma_dir: Path
     strategy: str
@@ -71,7 +73,8 @@ def get_settings() -> Settings:
         embedding_model=os.getenv("EMBEDDING_MODEL", "text-embedding-3-small"),
         llm_provider=os.getenv("LLM_PROVIDER", "openai"),
         llm_model=os.getenv("LLM_MODEL", "gpt-4.1-mini"),
-        judge_model=os.getenv("JUDGE_MODEL", "gpt-4.1-mini"),
+        judge_provider=os.getenv("JUDGE_PROVIDER", "anthropic"),
+        judge_model=os.getenv("JUDGE_MODEL", "claude-haiku-5-5"),
         chroma_dir=_resolve(os.getenv("CHROMA_DIR", "data/chroma")),
         strategy=strategy,
         top_k=top_k,
