@@ -36,6 +36,10 @@ class EmbeddingConfigError(RuntimeError):
     """Falta una clave, una librería o el proveedor no existe."""
 
 
+class EmbeddingUnavailableError(RuntimeError):
+    """No se pudo contactar al proveedor de embeddings después de todos los reintentos."""
+
+
 class FakeEmbedder:
     """Embedder determinista sin red: bolsa de palabras hasheada a `dim` posiciones, normalizada.
 
@@ -102,7 +106,7 @@ class OpenAIEmbedder:
 
         Raises:
             EmbeddingConfigError: si la API rechaza la request (4xx que no sea 429).
-            openai.APIConnectionError / RateLimitError / APIStatusError: si se agotan los intentos.
+            EmbeddingUnavailableError: si se agotan los intentos (red, rate limit o 5xx).
         """
         from src.llm import MAX_ATTEMPTS, backoff_wait
 
@@ -117,7 +121,10 @@ class OpenAIEmbedder:
             except oa.APIConnectionError as e:  # incluye timeouts
                 error = e
             if attempt == MAX_ATTEMPTS - 1:
-                raise error
+                raise EmbeddingUnavailableError(
+                    f"no se pudo contactar al proveedor openai (embeddings) después de {MAX_ATTEMPTS} intentos; "
+                    f"último error: {error}"
+                ) from error
             wait = backoff_wait(attempt, None)
             log.warning("[embeddings] intento %d/%d falló (%s); reintento en %.1fs", attempt + 1, MAX_ATTEMPTS, error, wait)
             time.sleep(wait)

@@ -5,7 +5,7 @@ Uso:
 
 stdout = SÓLO el JSON de la respuesta; logs y errores van a stderr.
 Códigos de salida: 0 ok · 1 configuración (API key, provider) · 2 argumentos o pregunta inválida ·
-3 índice inexistente o de otro modelo de embeddings · 4 LLM no disponible.
+3 índice inexistente o de otro modelo de embeddings · 4 proveedor (LLM o embeddings) no disponible tras los reintentos.
 """
 
 import argparse
@@ -13,7 +13,7 @@ import json
 import logging
 import sys
 
-from src.embeddings import EmbeddingConfigError
+from src.embeddings import EmbeddingConfigError, EmbeddingUnavailableError
 from src.hybrid import MODES
 from src.llm import LLMConfigError, LLMUnavailableError
 from src.service import answer_question
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     except (LLMConfigError, EmbeddingConfigError) as e:
         log.error("%s", e)
         return 1
-    except LLMUnavailableError as e:
+    except (LLMUnavailableError, EmbeddingUnavailableError) as e:
         log.error("%s", e)
         return 4
     except ValueError as e:

@@ -12,7 +12,7 @@ from pathlib import Path
 from ingest.chunking import STRATEGIES, chunk_corpus
 from ingest.corpus import load_corpus
 from src.config import CORPUS_DIR, get_settings
-from src.embeddings import EmbeddingConfigError, get_embedder
+from src.embeddings import EmbeddingConfigError, EmbeddingUnavailableError, get_embedder
 from src.vector_store import EmbeddingMismatchError, VectorStore
 
 log = logging.getLogger("ingest")
@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             info = VectorStore(settings.chroma_dir, s).info()
             log.info("%-9s %3d chunks -> %s (%s, %d dims, %s)", s, n, f"nubbix_{s}",
                      info["embedding_model"], info["embedding_dim"], info["space"])
-    except (EmbeddingConfigError, EmbeddingMismatchError, ValueError) as e:
+    except (EmbeddingConfigError, EmbeddingUnavailableError, EmbeddingMismatchError, ValueError) as e:
         log.error("%s", e)
         return 1
     return 0

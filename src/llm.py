@@ -136,7 +136,10 @@ class BaseLLM:
                 break
             except TransientLLMError as e:
                 if attempt == MAX_ATTEMPTS - 1:
-                    raise LLMUnavailableError(f"{self.provider}: falló {MAX_ATTEMPTS} veces. Último error: {e}") from e
+                    raise LLMUnavailableError(
+                        f"no se pudo contactar al proveedor {self.provider} después de {MAX_ATTEMPTS} intentos; "
+                        f"último error: {e}"
+                    ) from e
                 wait = backoff_wait(attempt, e.retry_after_s)
                 log.warning("[%s] intento %d/%d falló (%s); reintento en %.1fs", self.provider, attempt + 1, MAX_ATTEMPTS, e, wait)
                 time.sleep(wait)

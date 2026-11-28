@@ -46,6 +46,7 @@ def answer_question(
         IndexNotFoundError: no existe el índice de la estrategia.
         EmbeddingMismatchError: el embedder no es el del índice.
         LLMConfigError / LLMUnavailableError: problemas del LLM.
+        EmbeddingUnavailableError: no se pudo embeber la pregunta tras los reintentos.
     """
     question = (question or "").strip()
     if not question:

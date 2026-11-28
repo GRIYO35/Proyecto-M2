@@ -114,8 +114,10 @@ Salida real (`docs/ejemplos/vacaciones.json`, con API):
   inventadas descartadas, uso/costo de cada llamada al LLM y latencias.
 
 Códigos de salida de `src.main`: 0 ok · 1 configuración (API key, provider) · 2 pregunta vacía o argumentos
-inválidos · 3 índice inexistente o de otro modelo de embeddings (el mensaje dice el comando de ingesta) · 4 LLM no
-disponible tras los reintentos. `ingest.ingest`: 0 ok · 1 error de configuración o de índice.
+inválidos · 3 índice inexistente o de otro modelo de embeddings (el mensaje dice el comando de ingesta) ·
+**4 proveedor no disponible tras los reintentos** (LLM o embeddings; stderr dice cuál, p. ej. `no se pudo contactar
+al proveedor openai (embeddings) después de 4 intentos; último error: Connection error.`), sin JSON a medias en
+stdout. `ingest.ingest`: 0 ok · 1 error de configuración, de índice o de red.
 
 ## 3. Corpus
 
