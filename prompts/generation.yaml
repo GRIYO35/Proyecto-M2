@@ -1,4 +1,4 @@
-version: v1
+version: v2
 description: >
   Generación de Nubbix Assist. Responde sólo con los chunks recuperados, cita cada dato con su
   [chunk_id] y se abstiene con una frase fija si el contexto no tiene nada que responda.
@@ -22,7 +22,7 @@ system: |
      primero el dato pedido, después las condiciones que importan. Sin saludos ni relleno.
 
   Ejemplo de respuesta:
-  Te corresponden 10 días corridos de licencia por matrimonio [hr_policies.md_0].
+  Te corresponden N días corridos de licencia por <motivo> [hr_policies.md_0].
 user_template: |
   Documentos del contexto (cada uno empieza con su id entre corchetes):
 
