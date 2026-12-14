@@ -13,7 +13,22 @@ from src.hybrid import MODES, HybridRetriever
 from src.llm import get_llm, usage_since
 from src.vector_store import IndexNotFoundError, VectorStore
 
-__all__ = ["IndexNotFoundError", "answer_question"]
+__all__ = ["CLAVES_RESPUESTA", "IndexNotFoundError", "answer_question", "respuesta_publica", "responder_con_contexto"]
+
+# Contrato de la consigna: la respuesta que ve el usuario tiene exactamente estas claves.
+CLAVES_RESPUESTA = ("user_question", "system_answer", "chunks_related")
+
+
+def respuesta_publica(out: dict) -> dict:
+    """Deja sólo las claves del contrato (sin `meta`, que va al registro de consultas).
+
+    Args:
+        out: resultado completo de `answer_question`.
+
+    Returns:
+        {user_question, system_answer, chunks_related}.
+    """
+    return {k: out[k] for k in CLAVES_RESPUESTA}
 
 
 def answer_question(
@@ -26,7 +41,23 @@ def answer_question(
     llm=None,
     mode: str = "hybrid",
 ) -> dict:
-    """Responde una pregunta con el contrato de Nubbix Assist.
+    """Responde una pregunta con el contrato de Nubbix Assist (ver `responder_con_contexto`)."""
+    out, _ = responder_con_contexto(question, strategy, top_k, persist_dir=persist_dir, embedder=embedder,
+                                    llm=llm, mode=mode)
+    return out
+
+
+def responder_con_contexto(
+    question: str,
+    strategy: str | None = None,
+    top_k: int | None = None,
+    *,
+    persist_dir: Path | str | None = None,
+    embedder=None,
+    llm=None,
+    mode: str = "hybrid",
+) -> tuple[dict, list]:
+    """Responde una pregunta y devuelve también los chunks que recibió el LLM (para el evaluador).
 
     Args:
         question: pregunta del usuario.
@@ -38,8 +69,9 @@ def answer_question(
         mode: "hybrid" | "vector" | "lexical".
 
     Returns:
-        {user_question, system_answer, chunks_related, meta}. `meta` trae la configuración,
+        (out, chunks): out = {user_question, system_answer, chunks_related, meta}. `meta` trae la configuración,
         los chunks recuperados (citados o no), uso y costo de cada llamada al LLM y latencias.
+        Es para el registro y el modo detallado: al usuario se le muestra `respuesta_publica(out)`.
 
     Raises:
         ValueError: pregunta vacía o modo inválido.
@@ -98,4 +130,4 @@ def answer_question(
         "latency_generation_s": round(t2 - t1, 4),
         "latency_total_s": round(t2 - t0, 4),
     })
-    return out
+    return out, chunks

@@ -63,15 +63,14 @@ def retrieval_metrics(retrieved_texts: list[str], evidence: list[list[str]], k: 
     }
 
 
-def faithfulness_from_verdict(text: str) -> float | None:
-    """Fracción de afirmaciones respaldadas según el veredicto del juez.
+def parse_verdict(text: str) -> list[dict] | None:
+    """Afirmaciones del veredicto del juez.
 
     Args:
         text: salida del juez, {"afirmaciones":[{"texto":..., "respaldada": bool}]}, con o sin ```json.
 
     Returns:
-        Fracción en [0, 1]; None si no hay afirmaciones (abstención) o el JSON es inválido:
-        nunca se inventa un puntaje.
+        Lista de {"texto", "respaldada"}; None si no hay afirmaciones (abstención) o el JSON es inválido.
     """
     raw = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text or "", flags=re.IGNORECASE)
     try:
@@ -82,6 +81,22 @@ def faithfulness_from_verdict(text: str) -> float | None:
     if not isinstance(claims, list) or not claims:
         return None
     if not all(isinstance(c, dict) and isinstance(c.get("respaldada"), bool) for c in claims):
+        return None
+    return claims
+
+
+def faithfulness_from_verdict(text: str) -> float | None:
+    """Fracción de afirmaciones respaldadas según el veredicto del juez.
+
+    Args:
+        text: salida del juez (ver `parse_verdict`).
+
+    Returns:
+        Fracción en [0, 1]; None si no hay afirmaciones (abstención) o el JSON es inválido:
+        nunca se inventa un puntaje.
+    """
+    claims = parse_verdict(text)
+    if claims is None:
         return None
     return sum(c["respaldada"] for c in claims) / len(claims)
 

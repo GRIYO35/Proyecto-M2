@@ -25,6 +25,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from evals.evaluador import puntuar
 from evals.metrics import (aggregate, citations_valid, faithfulness_from_verdict, key_facts_score,
                            retrieval_metrics)
 from ingest.chunking import STRATEGIES
@@ -176,6 +177,10 @@ def evaluate_question(q: dict, strategy: str, retriever: HybridRetriever, top_k:
         except Exception as e:
             log.error("%s [%s] juez falló: %s", q["id"], strategy, e)
             gen.update(judged=False, judge_error=f"{type(e).__name__}: {e}")
+    if judge_llm is not None:
+        gen["evaluacion"] = puntuar(respuesta=gen["answer"], veredicto=gen.get("verdict"), ids_citados=gen["cited_ids"],
+                                    ids_recuperados=rec["retrieved_ids"], citas_descartadas=gen["invalid_citations"],
+                                    hechos_clave=q["hechos_clave"], fuera_de_alcance=q["fuera_de_alcance"])
     rec["generation"] = gen
     return rec
 
@@ -204,6 +209,7 @@ def summarize_generation(records: list[dict]) -> dict:
     key_facts: promedio de hechos clave en preguntas con respuesta en la documentación.
     correct_refusal_rate: fracción de fuera_de_alcance rechazadas.
     false_refusal_rate: fracción de preguntas con respuesta que se rechazaron.
+    score: promedio del evaluador 0-10 (evals/evaluador.py) sobre todas las preguntas evaluadas.
     """
     gens = [(r, r["generation"]) for r in records if r["generation"] is not None]
     answered = [g for _, g in gens if "error" not in g and not g["refusal"]]
@@ -214,7 +220,10 @@ def summarize_generation(records: list[dict]) -> dict:
     ok = [g for _, g in gens if "error" not in g]
     latencies = [g["latency_s"] for g in ok]  # la latencia original queda guardada en la caché
     rate = lambda xs, pred: sum(pred(x) for x in xs) / len(xs) if xs else None
+    scores = [g["evaluacion"]["score"] for _, g in gens if g.get("evaluacion")]
     return {
+        "score": sum(scores) / len(scores) if scores else None,
+        "n_score": len(scores),
         "faithfulness": sum(faith) / len(faith) if faith else None,
         "citation_validity": rate(answered, lambda g: g["citations_valid"]),
         "key_facts": aggregate([{"k": g.get("key_facts")} for g in in_scope if "error" not in g]).get("k"),
@@ -303,6 +312,8 @@ def _cell(key: str, value) -> str:
         return "—"
     if isinstance(value, int):
         return str(value)
+    if key == "score":
+        return f"{value:.1f}/10"
     return f"{value:.5f}" if "cost" in key else f"{value:.2f}"
 
 
@@ -321,7 +332,7 @@ def format_summary(report: dict) -> str:
     for t in types:
         lines.append(f"| {t} | " + " | ".join(fmt(r["retrieval_by_type"].get(t, {}).get("recall")) for r in report["results"].values()) + " |")
     if any(r["generation"] for r in report["results"].values()):
-        keys = ["faithfulness", "citation_validity", "key_facts", "correct_refusal_rate", "false_refusal_rate",
+        keys = ["score", "faithfulness", "citation_validity", "key_facts", "correct_refusal_rate", "false_refusal_rate",
                 "n_judged", "n_errors", "latency_p50_s", "latency_p95_s", "cost_generation_usd", "cost_judge_usd"]
         lines += ["", "| generación | " + " | ".join(report["results"]) + " |", "|---|" + "---|" * len(report["results"])]
         for k in keys:

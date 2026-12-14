@@ -9,6 +9,10 @@ __pycache__/
 
 # Índice vectorial: se reconstruye con python -m ingest.ingest
 data/chroma/
+data/chroma_exp*/
+
+# Registro de consultas (meta de cada respuesta: chunks recuperados, costo, latencias)
+logs/
 
 # IDE / sistema
 .vscode/

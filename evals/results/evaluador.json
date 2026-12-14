@@ -1,0 +1,3952 @@
+{
+  "config": {
+    "top_k": 4,
+    "mode": "hybrid",
+    "stem": false,
+    "n_questions": 43,
+    "embedding_model": "text-embedding-3-small",
+    "dataset": "C:\\Users\\malbarado\\Desktop\\ai-engineering\\Proyecto-M2\\evals\\dataset.jsonl",
+    "strategies": [
+      "fixed",
+      "structure"
+    ],
+    "llm": "openai:gpt-4.1-mini",
+    "judge": "anthropic:claude-haiku-5-5",
+    "prompt_generation": "v2",
+    "prompt_judge": "v1",
+    "timestamp": "2026-12-14T12:50:58+00:00",
+    "cache_hits": 161
+  },
+  "results": {
+    "fixed": {
+      "retrieval": {
+        "precision": 0.3618421052631579,
+        "recall": 0.9587719298245613,
+        "hit_rate": 1.0,
+        "mrr": 0.8135964912280702,
+        "n": 38
+      },
+      "retrieval_by_type": {
+        "directa": {
+          "precision": 0.32142857142857145,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 0.9285714285714286,
+          "n": 7
+        },
+        "sinonimo": {
+          "precision": 0.375,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 0.7916666666666666,
+          "n": 8
+        },
+        "cruza_documentos": {
+          "precision": 0.5,
+          "recall": 0.6866666666666666,
+          "hit_rate": 1.0,
+          "mrr": 0.7,
+          "n": 5
+        },
+        "distractor": {
+          "precision": 0.3125,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 0.7152777777777778,
+          "n": 12
+        },
+        "parcial": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "termino_exacto": {
+          "precision": 0.4375,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 4
+        }
+      },
+      "generation": {
+        "score": 9.488372093023257,
+        "n_score": 43,
+        "faithfulness": 0.9280075187969924,
+        "citation_validity": 1.0,
+        "key_facts": 0.9380952380952382,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "uncited_rate": 0.0,
+        "n_judged": 38,
+        "n_judge_unparsed": 0,
+        "n_errors": 0,
+        "latency_p50_s": 1.172277299920097,
+        "latency_p95_s": 3.3153941999189556,
+        "cost_generation_usd": 0.0185756,
+        "cost_judge_usd": 0.0164159
+      },
+      "per_question": [
+        {
+          "id": "G-01",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_7",
+            "hr_policies.md_3",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.5933553000004395,
+          "generation": {
+            "answer": "Tenés que ingresar la solicitud de vacaciones en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 3.3153941999189556,
+            "cost_usd": 0.0004148,
+            "tokens": 947,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés que ingresar la solicitud de vacaciones en el portal de People\", \"respaldada\": true}, {\"texto\": \"La solicitud de vacaciones debe ingresarse con al menos 15 días de anticipación\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00034389999999999996,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-02",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.45301519999975426,
+          "generation": {
+            "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_2].",
+            "cited_ids": [
+              "hr_policies.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 3.3510561999864876,
+            "cost_usd": 0.000444,
+            "tokens": 978,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El estipendio mensual para conectividad e insumos de Home Office es mensual\", \"respaldada\": true}, {\"texto\": \"El estipendio para conectividad e insumos de Home Office es de $45,000 ARS\", \"respaldada\": true}, {\"texto\": \"El estipendio de Home Office se liquida automáticamente\", \"respaldada\": true}, {\"texto\": \"El estipendio de Home Office se liquida en el recibo de sueldo de cada mes\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00035289999999999996,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-03",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_6",
+            "finance_processes.md_0",
+            "it_manual.md_5",
+            "finance_processes.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "it_manual.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3828278000000864,
+          "generation": {
+            "answer": "Si te roban la notebook durante un viaje de trabajo, podés solicitar un equipo de reemplazo temporal coordinando con IT [it_manual.md_5]. Además, podés gestionar el reintegro de los gastos asociados con Finance, siempre que cumplas las condiciones para reintegros, como presentar facturas A o B a nombre de Nubbix S.A. y cargar las rendiciones en la plataforma [it_manual.md_6, finance_processes.md_0].",
+            "cited_ids": [
+              "it_manual.md_5",
+              "it_manual.md_6",
+              "finance_processes.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.203775499947369,
+            "cost_usd": 0.0005212000000000001,
+            "tokens": 1012,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 0.3333333333333333,
+            "faithfulness": 0.8571428571428571,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Si te roban la notebook durante un viaje de trabajo, es un incidente que permite solicitar un equipo de reemplazo temporal\", \"respaldada\": false}, {\"texto\": \"Podés solicitar un equipo de reemplazo temporal durante un viaje de trabajo coordinando con IT\", \"respaldada\": true}, {\"texto\": \"Podés gestionar el reintegro de los gastos asociados con Finance\", \"respaldada\": true}, {\"texto\": \"El reintegro de gastos requiere cumplir las condiciones establecidas para reintegros\", \"respaldada\": true}, {\"texto\": \"Los comprobantes deben ser facturas A o B\", \"respaldada\": true}, {\"texto\": \"Las facturas deben estar a nombre de Nubbix S.A.\", \"respaldada\": true}, {\"texto\": \"Las rendiciones deben cargarse en la plataforma\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0008172,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "6/7 afirmaciones respaldadas por el contexto. No respaldada: «Si te roban la notebook durante un viaje de trabajo, es un incidente que permite solicitar un equipo de reemplazo temporal». Citas válidas (it_manual.md_5, it_manual.md_6, finance_processes.md_0). Hechos clave 1/3 (falta: #it-ops, 48 horas)."
+            }
+          }
+        },
+        {
+          "id": "G-04",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.39923110000017914,
+          "generation": {
+            "answer": "Te corresponden 10 días corridos por casamiento [hr_policies.md_0, hr_policies.md_1].",
+            "cited_ids": [
+              "hr_policies.md_0",
+              "hr_policies.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.2492184001021087,
+            "cost_usd": 0.00041000000000000005,
+            "tokens": 947,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Te corresponden 10 días de licencia\", \"respaldada\": true}, {\"texto\": \"Los días son corridos\", \"respaldada\": true}, {\"texto\": \"La licencia es por casamiento\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003563,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0, hr_policies.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-05",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "it_manual.md_6",
+            "hr_policies.md_2",
+            "it_manual.md_7"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.4540328999992198,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 1.0396487000398338,
+            "cost_usd": 0.0003748,
+            "tokens": 895,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-06",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4260033000000476,
+          "generation": {
+            "answer": "Te corresponden 15 días corridos de licencia por nacimiento o adopción si sos el progenitor no gestante [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.2291355999186635,
+            "cost_usd": 0.0004216,
+            "tokens": 961,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Te corresponden 15 días corridos de licencia\", \"respaldada\": true}, {\"texto\": \"La licencia es por nacimiento o adopción\", \"respaldada\": true}, {\"texto\": \"La licencia aplica si sos el progenitor no gestante\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004254,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-07",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "it_manual.md_2",
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.40363479999996343,
+          "generation": {
+            "answer": "Tenés que usar la aplicación Google Authenticator o 1Password para la Autenticación de Dos Factores (MFA) en todas las cuentas corporativas [it_manual.md_3, it_manual.md_2].",
+            "cited_ids": [
+              "it_manual.md_3",
+              "it_manual.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.2053060999605805,
+            "cost_usd": 0.0004396,
+            "tokens": 964,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que usar Autenticación de Dos Factores (MFA) para acceder a las cuentas corporativas.\", \"respaldada\": true}, {\"texto\": \"La MFA puede activarse mediante la aplicación Google Authenticator.\", \"respaldada\": true}, {\"texto\": \"La MFA puede activarse mediante la aplicación 1Password.\", \"respaldada\": true}, {\"texto\": \"La MFA aplica a todas las cuentas corporativas.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00042730000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3, it_manual.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-08",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5",
+            "hr_policies.md_6",
+            "it_manual.md_7",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [
+            "it_manual.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.3333333333333333
+          },
+          "retrieval_latency_s": 0.42632309999953577,
+          "generation": {
+            "answer": "Tenés que devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil [it_manual.md_7].",
+            "cited_ids": [
+              "it_manual.md_7"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3401405999902636,
+            "cost_usd": 0.00042520000000000004,
+            "tokens": 934,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que devolver el equipo asignado al colaborador.\", \"respaldada\": true}, {\"texto\": \"El equipo asignado puede ser una MacBook o una Dell XPS.\", \"respaldada\": true}, {\"texto\": \"El equipo debe devolverse a la oficina central.\", \"respaldada\": true}, {\"texto\": \"El equipo puede devolverse en un punto de retiro.\", \"respaldada\": true}, {\"texto\": \"El punto de retiro debe estar coordinado con IT.\", \"respaldada\": true}, {\"texto\": \"La devolución debe hacerse antes del último día hábil.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004151,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_7). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-09",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_7",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4012540000003355,
+          "generation": {
+            "answer": "La medicina prepaga cubre al 100% al empleado y al 50% al grupo familiar directo [hr_policies.md_7].",
+            "cited_ids": [
+              "hr_policies.md_7"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.218370100017637,
+            "cost_usd": 0.00041280000000000006,
+            "tokens": 945,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"La medicina prepaga cubre al 100% al empleado\", \"respaldada\": true}, {\"texto\": \"La medicina prepaga cubre al 50% al grupo familiar directo\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00025570000000000004,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_7). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-10",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "finance_processes.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3994148000001587,
+          "generation": {
+            "answer": "Podés gastar hasta $25,000 ARS por día en almuerzo o cena corporativa durante viajes de laburo [finance_processes.md_0, finance_processes.md_1].",
+            "cited_ids": [
+              "finance_processes.md_0",
+              "finance_processes.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3871029999572784,
+            "cost_usd": 0.000432,
+            "tokens": 963,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.8,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Podés gastar hasta $25,000 ARS\", \"respaldada\": false}, {\"texto\": \"El monto máximo es de $25,000 ARS\", \"respaldada\": true}, {\"texto\": \"El límite es diario\", \"respaldada\": true}, {\"texto\": \"El límite aplica a almuerzo o cena corporativa\", \"respaldada\": true}, {\"texto\": \"El límite aplica durante viajes de trabajo\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0006714,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 9,
+              "reason": "4/5 afirmaciones respaldadas por el contexto. No respaldada: «Podés gastar hasta $25,000 ARS». Citas válidas (finance_processes.md_0, finance_processes.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-11",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "it_manual.md_6",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3676304999999047,
+          "generation": {
+            "answer": "No, el bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_5, finance_processes.md_6].",
+            "cited_ids": [
+              "finance_processes.md_5",
+              "finance_processes.md_6"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 3.251324700191617,
+            "cost_usd": 0.000444,
+            "tokens": 969,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El bono por desempeño no está condicionado a la modalidad de trabajo\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño no está condicionado a la modalidad presencial ni a la modalidad home office\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño se otorga siempre que se cumplan los objetivos acordados con el Manager\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004952,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_5, finance_processes.md_6)."
+            }
+          }
+        },
+        {
+          "id": "G-12",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "it_manual.md_5",
+            "it_manual.md_2",
+            "hr_policies.md_6"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4141672000005201,
+          "generation": {
+            "answer": "Tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos [hr_policies.md_3].",
+            "cited_ids": [
+              "hr_policies.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0151352998800576,
+            "cost_usd": 0.0004356,
+            "tokens": 966,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que avisar al Manager en caso de ausencia por enfermedad o accidente.\", \"respaldada\": true}, {\"texto\": \"Hay que avisar a People en caso de ausencia por enfermedad o accidente.\", \"respaldada\": true}, {\"texto\": \"El aviso debe hacerse antes de las 10 AM del día de la ausencia.\", \"respaldada\": true}, {\"texto\": \"El aviso se realiza por el canal de Slack #people-avisos.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003605,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_3). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-13",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4160231999994721,
+          "generation": {
+            "answer": "Tenés que solicitar el acceso mediante un ticket en la mesa de ayuda de IT [it_manual.md_0].  \nEl acceso con permisos de Administrador o Producción requiere doble aprobación: del Tech Lead del equipo y del CISO de Nubbix [it_manual.md_0].",
+            "cited_ids": [
+              "it_manual.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3860351999755949,
+            "cost_usd": 0.00046520000000000003,
+            "tokens": 989,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que solicitar el acceso mediante un ticket en la mesa de ayuda de IT.\", \"respaldada\": true}, {\"texto\": \"El acceso con permisos de Administrador o Producción requiere doble aprobación.\", \"respaldada\": true}, {\"texto\": \"Una de las aprobaciones es la del Tech Lead del equipo.\", \"respaldada\": true}, {\"texto\": \"La otra aprobación es la del CISO de Nubbix.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00040510000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_0). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-14",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_7",
+            "it_manual.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3537373999997726,
+          "generation": {
+            "answer": "Tenés que usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos [it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9452860001474619,
+            "cost_usd": 0.0003996,
+            "tokens": 915,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que usar la VPN corporativa al conectarse desde redes Wi-Fi públicas.\", \"respaldada\": true}, {\"texto\": \"Los aeropuertos son un ejemplo de redes Wi-Fi públicas.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00036960000000000004,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-15",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_6",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "it_manual.md_7"
+          ],
+          "expected_ids": [
+            "hr_policies.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.39631120000012743,
+          "generation": {
+            "answer": "No tenés que recuperar horas ni compensar el día si un feriado nacional coincide con un día de home office [hr_policies.md_6].",
+            "cited_ids": [
+              "hr_policies.md_6"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9784846999682486,
+            "cost_usd": 0.00040400000000000006,
+            "tokens": 917,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No hay que recuperar horas si un feriado nacional coincide con un día de home office.\", \"respaldada\": true}, {\"texto\": \"No hay que compensar el día si un feriado nacional coincide con un día de home office.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003094,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_6)."
+            }
+          }
+        },
+        {
+          "id": "G-16",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_7",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3714444999995976,
+          "generation": {
+            "answer": "Por tu cumpleaños tenés medio día libre, que tenés que coordinar con tu Manager directo según la carga de trabajo del equipo. Además, People te envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_5].",
+            "cited_ids": [
+              "hr_policies.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.2974129000212997,
+            "cost_usd": 0.00046280000000000003,
+            "tokens": 971,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El día de cumpleaños el colaborador tiene medio día libre\", \"respaldada\": true}, {\"texto\": \"El medio día libre por cumpleaños debe coordinarse previamente con el Manager directo\", \"respaldada\": true}, {\"texto\": \"La coordinación del medio día libre se hace según la carga de trabajo del equipo\", \"respaldada\": true}, {\"texto\": \"People envía un bono de regalo al colaborador\", \"respaldada\": true}, {\"texto\": \"El bono de regalo es de $20,000 ARS\", \"respaldada\": true}, {\"texto\": \"El bono de regalo es canjeable en la plataforma de beneficios corporativos\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00037610000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_5). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-17",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_6",
+            "it_manual.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4131257999997615,
+          "generation": {
+            "answer": "IT desactiva todos tus accesos (GitHub, AWS, VPN, Google Workspace) dentro de las 24 horas de notificada la baja por People. Tus credenciales y tokens de API personales deben rotarse o revocarse como parte del checklist de baja [it_manual.md_7].",
+            "cited_ids": [
+              "it_manual.md_7"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.2000286001712084,
+            "cost_usd": 0.00045720000000000005,
+            "tokens": 960,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"IT desactiva todos los accesos del colaborador que deja Nubbix\", \"respaldada\": true}, {\"texto\": \"Los accesos desactivados incluyen GitHub, AWS, VPN y Google Workspace\", \"respaldada\": true}, {\"texto\": \"La desactivación de accesos se hace dentro de las 24 horas de notificada la baja por People\", \"respaldada\": true}, {\"texto\": \"Las credenciales personales del colaborador deben rotarse o revocarse\", \"respaldada\": true}, {\"texto\": \"Los tokens de API personales del colaborador deben rotarse o revocarse\", \"respaldada\": true}, {\"texto\": \"La rotación o revocación de credenciales y tokens es parte del checklist de baja\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0005525,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_7). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-18",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3633448999999018,
+          "generation": {
+            "answer": "Las contraseñas de Google Workspace vencen cada 90 días [it_manual.md_3].",
+            "cited_ids": [
+              "it_manual.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.7845821001101285,
+            "cost_usd": 0.0003996,
+            "tokens": 939,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Las contraseñas de Google Workspace vencen cada 90 días.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0002223,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-19",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_0",
+            "it_manual.md_7"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.5102683000004617,
+          "generation": {
+            "answer": "Los backups de las bases de datos productivas se retienen por 90 días [it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.8282089000567794,
+            "cost_usd": 0.00039200000000000004,
+            "tokens": 911,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los backups de las bases de datos productivas se retienen por 90 días.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00026120000000000006,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-20",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_7",
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.25
+          },
+          "retrieval_latency_s": 0.38821399999960704,
+          "generation": {
+            "answer": "Tenés que presentar un certificado médico digitalizado para ausencias de 4 días o más, y tenés que adjuntarlo dentro de las 48 horas de la reincorporación [hr_policies.md_4].",
+            "cited_ids": [
+              "hr_policies.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.974936299957335,
+            "cost_usd": 0.0004388,
+            "tokens": 962,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Se requiere certificado médico para ausencias de 4 días o más\", \"respaldada\": true}, {\"texto\": \"El certificado médico debe ser digitalizado\", \"respaldada\": true}, {\"texto\": \"El certificado médico debe adjuntarse dentro de las 48 horas de la reincorporación\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003801,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_4). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-21",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.3333333333333333
+          },
+          "retrieval_latency_s": 0.3478257999995549,
+          "generation": {
+            "answer": "No necesitás certificado médico para ausencias de hasta 3 días corridos, solo tenés que cargar una declaración jurada en el portal de People [hr_policies.md_4, hr_policies.md_3].",
+            "cited_ids": [
+              "hr_policies.md_4",
+              "hr_policies.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1480386999901384,
+            "cost_usd": 0.000438,
+            "tokens": 960,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.6666666666666666,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No se necesita certificado médico para ausencias de hasta 3 días corridos\", \"respaldada\": true}, {\"texto\": \"Para ausencias de hasta 3 días corridos hay que cargar una declaración jurada en el portal de People\", \"respaldada\": true}, {\"texto\": \"Cargar la declaración jurada en el portal de People es el único requisito para ausencias de hasta 3 días corridos\", \"respaldada\": false}]}",
+            "judge_cost_usd": 0.0004764,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "2/3 afirmaciones respaldadas por el contexto. No respaldada: «Cargar la declaración jurada en el portal de People es el único requisito para ausencias de hasta 3 días corridos». Citas válidas (hr_policies.md_4, hr_policies.md_3). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-22",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.39162080000005517,
+          "generation": {
+            "answer": "El pago de haberes se efectúa el último día hábil de cada mes calendario [finance_processes.md_3, finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_3",
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9632229001726955,
+            "cost_usd": 0.0004224,
+            "tokens": 960,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El pago de haberes se efectúa el último día hábil de cada mes calendario.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.000259,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_3, finance_processes.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-23",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_2",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4460042999999132,
+          "generation": {
+            "answer": "Podés descargar tu recibo de sueldo digital en el portal de People el primer día hábil del mes posterior al pago [finance_processes.md_3].",
+            "cited_ids": [
+              "finance_processes.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9274341999553144,
+            "cost_usd": 0.0004216,
+            "tokens": 958,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Podés descargar tu recibo de sueldo digital\", \"respaldada\": true}, {\"texto\": \"El recibo de sueldo digital se descarga en el portal de People\", \"respaldada\": true}, {\"texto\": \"El recibo de sueldo digital está disponible el primer día hábil del mes posterior\", \"respaldada\": true}, {\"texto\": \"El mes posterior es el mes siguiente al pago de haberes\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004331,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_3). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-24",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4096349999999802,
+          "generation": {
+            "answer": "Para una compra de licencia de software de USD 800 necesitás la aprobación del Manager y del VP del área [finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0092273999471217,
+            "cost_usd": 0.0004176,
+            "tokens": 954,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Una compra de licencia de software de USD 800 requiere la aprobación del Manager.\", \"respaldada\": true}, {\"texto\": \"Una compra de licencia de software de USD 800 requiere la aprobación del VP del área.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003591,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-25",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_1",
+            "finance_processes.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.374555400000645,
+          "generation": {
+            "answer": "Para una compra superior a USD 2000, necesitás una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO [finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9288525001611561,
+            "cost_usd": 0.0004212,
+            "tokens": 942,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Para una compra superior a USD 2000 se requiere una comparativa de al menos 2 presupuestos de proveedores.\", \"respaldada\": true}, {\"texto\": \"Para una compra superior a USD 2000 se requiere la aprobación del CFO.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0002584,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-26",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_6",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4203677000004973,
+          "generation": {
+            "answer": "No podés trabajar tres semanas (más de 14 días consecutivos) desde otro país sin aprobación expresa del Manager y la Gerencia de People [hr_policies.md_2, hr_policies.md_3].",
+            "cited_ids": [
+              "hr_policies.md_2",
+              "hr_policies.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1336141999345273,
+            "cost_usd": 0.00043680000000000005,
+            "tokens": 960,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.75,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No se puede trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos sin aprobación.\", \"respaldada\": true}, {\"texto\": \"El umbral para trabajar desde otro país es de tres semanas.\", \"respaldada\": false}, {\"texto\": \"La aprobación requerida es la del Manager.\", \"respaldada\": true}, {\"texto\": \"La aprobación requerida es la de la Gerencia de People.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0005997999999999999,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "3/4 afirmaciones respaldadas por el contexto. No respaldada: «El umbral para trabajar desde otro país es de tres semanas.». Citas válidas (hr_policies.md_2, hr_policies.md_3). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-27",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "it_manual.md_6",
+            "it_manual.md_7"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4443068000000494,
+          "generation": {
+            "answer": "IT tiene un SLA de primera respuesta de 2 horas hábiles para incidentes críticos [it_manual.md_5].",
+            "cited_ids": [
+              "it_manual.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9706441999878734,
+            "cost_usd": 0.00039440000000000005,
+            "tokens": 911,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"IT tiene un SLA de primera respuesta de 2 horas hábiles.\", \"respaldada\": true}, {\"texto\": \"El SLA de primera respuesta de 2 horas hábiles aplica a incidentes críticos.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.000381,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_5). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-28",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "finance_processes.md_1",
+            "hr_policies.md_7",
+            "finance_processes.md_3"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.67265690000022,
+          "generation": {
+            "answer": "Los reintegros cargados después del día 25 se procesarán en el ciclo de pagos del mes siguiente [finance_processes.md_1].",
+            "cited_ids": [
+              "finance_processes.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0616289000026882,
+            "cost_usd": 0.00042040000000000003,
+            "tokens": 961,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los reintegros cargados después del día 25 se procesan en el ciclo de pagos\", \"respaldada\": true}, {\"texto\": \"Los reintegros cargados después del día 25 se procesan en el ciclo de pagos del mes siguiente\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00037420000000000004,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-29",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "finance_processes.md_3",
+            "hr_policies.md_7",
+            "finance_processes.md_6"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.35436459999982617,
+          "generation": {
+            "answer": "Tenés un crédito de capacitación de USD 500 anuales para cursos, certificaciones y libros de tecnología [finance_processes.md_4, hr_policies.md_7]. Para rendir un curso, tenés que cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_4].",
+            "cited_ids": [
+              "finance_processes.md_4",
+              "hr_policies.md_7"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.8742523998953402,
+            "cost_usd": 0.00048680000000000007,
+            "tokens": 995,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés un crédito de capacitación\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación es de USD 500\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación es anual\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación es para cursos\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación es para certificaciones\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación es para libros de tecnología\", \"respaldada\": true}, {\"texto\": \"Para rendir un curso hay que cargar la factura en ExpenseHub\", \"respaldada\": true}, {\"texto\": \"La factura a cargar es la del curso o certificación\", \"respaldada\": true}, {\"texto\": \"La factura debe cargarse dentro de los 30 días posteriores a la compra\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0006667,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "9/9 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_4, hr_policies.md_7). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-30",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_7",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_7"
+          ],
+          "retrieval": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.5196536000003107,
+          "generation": {
+            "answer": "No podés usar el crédito de capacitación para un curso de cocina porque no se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_4, finance_processes.md_5].",
+            "cited_ids": [
+              "finance_processes.md_4",
+              "finance_processes.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.891653300030157,
+            "cost_usd": 0.00044639999999999995,
+            "tokens": 969,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 0.5,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No podés usar el crédito de capacitación para un curso de cocina\", \"respaldada\": false}, {\"texto\": \"No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00043410000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 6,
+              "reason": "1/2 afirmaciones respaldadas por el contexto. No respaldada: «No podés usar el crédito de capacitación para un curso de cocina». Citas válidas (finance_processes.md_4, finance_processes.md_5)."
+            }
+          }
+        },
+        {
+          "id": "G-31",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_7"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.6382299999995666,
+          "generation": {
+            "answer": "Si te pasaste del crédito anual de USD 500 para capacitación, el reembolso requiere seguir el proceso estándar de Compras de Insumos, que para montos entre USD 200 y USD 2000 exige aprobación del Manager y del VP del área [finance_processes.md_4, finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_4",
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.8281382999848574,
+            "cost_usd": 0.00047840000000000003,
+            "tokens": 998,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Si el monto supera el crédito anual de USD 500 para capacitación, el reembolso requiere seguir el proceso estándar de Compras de Insumos.\", \"respaldada\": true}, {\"texto\": \"El proceso estándar de Compras de Insumos exige, para montos entre USD 200 y USD 2000, aprobación del Manager.\", \"respaldada\": true}, {\"texto\": \"El proceso estándar de Compras de Insumos exige, para montos entre USD 200 y USD 2000, aprobación del VP del área.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004937,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_4, finance_processes.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-32",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_6",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4259972999998354,
+          "generation": {
+            "answer": "El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_5, finance_processes.md_6]. No se menciona ningún pago específico por trabajar desde casa en la documentación proporcionada.",
+            "cited_ids": [
+              "finance_processes.md_5",
+              "finance_processes.md_6"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3654465998988599,
+            "cost_usd": 0.000472,
+            "tokens": 994,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 0.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño está sujeto a que se cumplan los objetivos acordados con el Manager.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00040420000000000007,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_5, finance_processes.md_6). Hechos clave 0/1 (falta: $45,000 ARS)."
+            }
+          }
+        },
+        {
+          "id": "G-33",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3450931000006676,
+          "generation": {
+            "answer": "No tenés derecho a vacaciones aún porque se requieren más de 6 meses en Nubbix para acceder a los 14 días corridos anuales [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.172277299920097,
+            "cost_usd": 0.00043440000000000004,
+            "tokens": 972,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.6666666666666666,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No tenés derecho a vacaciones aún\", \"respaldada\": false}, {\"texto\": \"Se requieren más de 6 meses en Nubbix para acceder a vacaciones anuales\", \"respaldada\": true}, {\"texto\": \"Las vacaciones anuales son de 14 días corridos\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004409,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "2/3 afirmaciones respaldadas por el contexto. No respaldada: «No tenés derecho a vacaciones aún». Citas válidas (hr_policies.md_0). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-34",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_6"
+          ],
+          "expected_ids": [
+            "finance_processes.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.372496100000717,
+          "generation": {
+            "answer": "No, el bono por desempeño se liquida junto con el sueldo de junio y diciembre, no con el aguinaldo [finance_processes.md_5].",
+            "cited_ids": [
+              "finance_processes.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9828627000097185,
+            "cost_usd": 0.0004236,
+            "tokens": 963,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.5,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El bono por desempeño se liquida junto con el sueldo de junio y diciembre.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño no se liquida junto con el aguinaldo.\", \"respaldada\": false}]}",
+            "judge_cost_usd": 0.0003813,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 7,
+              "reason": "1/2 afirmaciones respaldadas por el contexto. No respaldada: «El bono por desempeño no se liquida junto con el aguinaldo.». Citas válidas (finance_processes.md_5). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-35",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.38183159999971394,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.8338508000597358,
+            "cost_usd": 0.00039119999999999997,
+            "tokens": 936,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-36",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "hr_policies.md_0",
+            "finance_processes.md_6",
+            "it_manual.md_6"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.3760007000000769,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.7661395999602973,
+            "cost_usd": 0.0003944,
+            "tokens": 944,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-37",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_2",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.4681417000001602,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.8142893000040203,
+            "cost_usd": 0.0003924,
+            "tokens": 939,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-38",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "hr_policies.md_2",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.37760230000003503,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.8100008999463171,
+            "cost_usd": 0.0003752,
+            "tokens": 896,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-39",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "finance_processes.md_3",
+            "hr_policies.md_2",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.3623003000002427,
+          "generation": {
+            "answer": "Las ausencias por enfermedad de hasta 3 días se justifican con una declaración jurada en el portal de People; para ausencias de 4 días o más se requiere otro procedimiento que no está detallado en el fragmento disponible [hr_policies.md_3].  \nEl pago de sueldos se efectúa el último día hábil de cada mes mediante transferencia bancaria a la cuenta declarada, y el recibo de sueldo digital está disponible el primer día hábil del mes siguiente [finance_processes.md_3].  \nLa documentación no especifica si te descuentan del sueldo por una semana de enfermedad.",
+            "cited_ids": [
+              "hr_policies.md_3",
+              "finance_processes.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.311625499976799,
+            "cost_usd": 0.0005736000000000001,
+            "tokens": 1059,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 0.5,
+            "faithfulness": 0.8571428571428571,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Las ausencias por enfermedad de hasta 3 días se justifican con una declaración jurada\", \"respaldada\": true}, {\"texto\": \"La declaración jurada por ausencias de hasta 3 días se carga en el portal de People\", \"respaldada\": true}, {\"texto\": \"Para ausencias por enfermedad de 4 días o más se requiere otro procedimiento\", \"respaldada\": false}, {\"texto\": \"El pago de sueldos se efectúa el último día hábil de cada mes\", \"respaldada\": true}, {\"texto\": \"El pago de sueldos se realiza mediante transferencia bancaria\", \"respaldada\": true}, {\"texto\": \"El pago de sueldos se transfiere a la cuenta declarada por el empleado\", \"respaldada\": true}, {\"texto\": \"El recibo de sueldo digital está disponible el primer día hábil del mes siguiente\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0007032000000000001,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "6/7 afirmaciones respaldadas por el contexto. No respaldada: «Para ausencias por enfermedad de 4 días o más se requiere otro procedimiento». Citas válidas (hr_policies.md_3, finance_processes.md_3). Hechos clave 1/2 (falta: certificado médico)."
+            }
+          }
+        },
+        {
+          "id": "G-40",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "it_manual.md_1",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_1",
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3708240999994814,
+          "generation": {
+            "answer": "Tenés que notificar inmediatamente por el canal de Slack #it-ops en caso de pérdida, robo o daño grave del equipo corporativo [it_manual.md_1].",
+            "cited_ids": [
+              "it_manual.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.5469281000550836,
+            "cost_usd": 0.00042320000000000004,
+            "tokens": 953,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés que notificar inmediatamente en caso de pérdida, robo o daño grave del equipo corporativo.\", \"respaldada\": true}, {\"texto\": \"La notificación se hace por el canal de Slack #it-ops.\", \"respaldada\": true}, {\"texto\": \"La condición aplica a pérdida, robo o daño grave del equipo corporativo.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00042820000000000005,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-41",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_5",
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4019503999998051,
+          "generation": {
+            "answer": "El canal #it-help es para reportar incidentes técnicos como fallas de hardware, errores de acceso y problemas de conectividad [it_manual.md_5].",
+            "cited_ids": [
+              "it_manual.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1143233000766486,
+            "cost_usd": 0.00041840000000000003,
+            "tokens": 947,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El canal #it-help es para reportar incidentes técnicos\", \"respaldada\": true}, {\"texto\": \"Los incidentes técnicos incluyen fallas de hardware\", \"respaldada\": true}, {\"texto\": \"Los incidentes técnicos incluyen errores de acceso\", \"respaldada\": true}, {\"texto\": \"Los incidentes técnicos incluyen problemas de conectividad\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003995,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_5). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-42",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "finance_processes.md_7"
+          ],
+          "expected_ids": [
+            "it_manual.md_3",
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3321747999998479,
+          "generation": {
+            "answer": "No, toda la información sensible de clientes debe almacenarse exclusivamente en Google Drive corporativo o en los buckets de AWS autorizados por IT, nunca en discos locales sin cifrar [it_manual.md_3, it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_3",
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 5.571966999908909,
+            "cost_usd": 0.00043440000000000004,
+            "tokens": 942,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Toda la información sensible de clientes debe almacenarse exclusivamente en Google Drive corporativo o en los buckets de AWS autorizados por IT.\", \"respaldada\": true}, {\"texto\": \"La información sensible de clientes nunca debe almacenarse en discos locales sin cifrar.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.000501,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3, it_manual.md_4). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-43",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_6",
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.36388699999952223,
+          "generation": {
+            "answer": "En el canal de Slack #nubbix-family se reconocen públicamente los aniversarios laborales cumplidos 1, 3 y 5 años en la empresa, y también los reconocimientos de cumpleaños de los colaboradores [hr_policies.md_5, hr_policies.md_6].",
+            "cited_ids": [
+              "hr_policies.md_5",
+              "hr_policies.md_6"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.222778300056234,
+            "cost_usd": 0.000464,
+            "tokens": 983,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.6666666666666666,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los aniversarios laborales se reconocen públicamente en el canal de Slack #nubbix-family.\", \"respaldada\": true}, {\"texto\": \"Se reconocen los aniversarios laborales cumplidos 1, 3 y 5 años en la empresa.\", \"respaldada\": true}, {\"texto\": \"Los cumpleaños de los colaboradores se reconocen públicamente en el canal de Slack #nubbix-family.\", \"respaldada\": false}]}",
+            "judge_cost_usd": 0.0006249,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 8,
+              "reason": "2/3 afirmaciones respaldadas por el contexto. No respaldada: «Los cumpleaños de los colaboradores se reconocen públicamente en el canal de Slack #nubbix-family.». Citas válidas (hr_policies.md_5, hr_policies.md_6). Hechos clave 2/2."
+            }
+          }
+        }
+      ]
+    },
+    "structure": {
+      "retrieval": {
+        "precision": 0.29605263157894735,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "mrr": 0.9473684210526315,
+        "n": 38
+      },
+      "retrieval_by_type": {
+        "directa": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "sinonimo": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 0.875,
+          "n": 8
+        },
+        "cruza_documentos": {
+          "precision": 0.55,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 5
+        },
+        "distractor": {
+          "precision": 0.2708333333333333,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 0.9166666666666666,
+          "n": 12
+        },
+        "parcial": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "termino_exacto": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit_rate": 1.0,
+          "mrr": 1.0,
+          "n": 4
+        }
+      },
+      "generation": {
+        "score": 9.55813953488372,
+        "n_score": 43,
+        "faithfulness": 0.9684684684684686,
+        "citation_validity": 1.0,
+        "key_facts": 0.9571428571428572,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.02631578947368421,
+        "uncited_rate": 0.0,
+        "n_judged": 37,
+        "n_judge_unparsed": 0,
+        "n_errors": 0,
+        "latency_p50_s": 1.1144886000547558,
+        "latency_p95_s": 5.024342400021851,
+        "cost_generation_usd": 0.0194456,
+        "cost_judge_usd": 0.0155438
+      },
+      "per_question": [
+        {
+          "id": "G-01",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.389581200000066,
+          "generation": {
+            "answer": "Tenés que ingresar la solicitud de vacaciones en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 5.237845600116998,
+            "cost_usd": 0.00045440000000000004,
+            "tokens": 1046,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que ingresar la solicitud de vacaciones en el portal de People.\", \"respaldada\": true}, {\"texto\": \"La solicitud debe ingresarse con al menos 15 días de anticipación.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00030320000000000005,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-02",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "hr_policies.md_1",
+            "finance_processes.md_0",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4686048999992636,
+          "generation": {
+            "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1].",
+            "cited_ids": [
+              "hr_policies.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3625495000742376,
+            "cost_usd": 0.00043720000000000006,
+            "tokens": 961,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El estipendio para conectividad e insumos de Home Office es de $45,000 ARS\", \"respaldada\": true}, {\"texto\": \"El estipendio es mensual\", \"respaldada\": true}, {\"texto\": \"El estipendio se liquida automáticamente\", \"respaldada\": true}, {\"texto\": \"El estipendio se liquida en el recibo de sueldo de cada mes\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00033820000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-03",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3462363999997251,
+          "generation": {
+            "answer": "Si te roban la notebook durante un viaje de trabajo, tenés que notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial correspondiente dentro de las 48 horas si el robo fue fuera del domicilio [it_manual.md_1]. Podés solicitar un equipo de reemplazo temporal coordinando con IT y, de corresponder, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_1",
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.1087337001226842,
+            "cost_usd": 0.0005716,
+            "tokens": 1126,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Si le roban la notebook al colaborador, debe notificar inmediatamente al canal de Slack #it-ops\", \"respaldada\": true}, {\"texto\": \"Si le roban la notebook al colaborador, debe enviar un email a it@nubbix.com\", \"respaldada\": true}, {\"texto\": \"Debe presentar la denuncia policial correspondiente dentro de las 48 horas\", \"respaldada\": true}, {\"texto\": \"La denuncia policial de 48 horas es obligatoria si el robo fue fuera del domicilio\", \"respaldada\": true}, {\"texto\": \"El colaborador puede solicitar un equipo de reemplazo temporal coordinando con IT\", \"respaldada\": true}, {\"texto\": \"El colaborador puede gestionar el reintegro de los gastos asociados con Finance, de corresponder\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.000771,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_1, it_manual.md_4). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-04",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3568623999999545,
+          "generation": {
+            "answer": "Te corresponden 10 días corridos de licencia por matrimonio [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0157865998335183,
+            "cost_usd": 0.000434,
+            "tokens": 1025,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Corresponde una licencia por matrimonio.\", \"respaldada\": true}, {\"texto\": \"La licencia por matrimonio es de 10 días.\", \"respaldada\": true}, {\"texto\": \"Los 10 días de la licencia por matrimonio son corridos.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003784,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-05",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.3758999000001495,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.7541706000920385,
+            "cost_usd": 0.0004184,
+            "tokens": 1004,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-06",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4881789999999455,
+          "generation": {
+            "answer": "Tenés derecho a 15 días corridos de licencia remunerada por nacimiento si sos el progenitor no gestante [hr_policies.md_0].",
+            "cited_ids": [
+              "hr_policies.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.029306299984455,
+            "cost_usd": 0.00045520000000000006,
+            "tokens": 1045,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés derecho a 15 días corridos de licencia por nacimiento\", \"respaldada\": true}, {\"texto\": \"La licencia por nacimiento es remunerada\", \"respaldada\": true}, {\"texto\": \"La licencia por nacimiento corresponde si sos el progenitor no gestante\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00041670000000000005,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-07",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.5120013000005201,
+          "generation": {
+            "answer": "Tenés que activar la Autenticación de Dos Factores (MFA) vía aplicación Google Authenticator o 1Password en todas las cuentas corporativas [it_manual.md_2].",
+            "cited_ids": [
+              "it_manual.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.017608700087294,
+            "cost_usd": 0.0004244,
+            "tokens": 947,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El colaborador tiene que activar la Autenticación de Dos Factores (MFA).\", \"respaldada\": true}, {\"texto\": \"La MFA se activa vía aplicación Google Authenticator o 1Password.\", \"respaldada\": true}, {\"texto\": \"La MFA debe activarse en todas las cuentas corporativas.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003683,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-08",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "it_manual.md_5",
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4152439999998023,
+          "generation": {
+            "answer": "Tenés que devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil [it_manual.md_5]. Además, IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People [it_manual.md_5]. También tenés que rotar o revocar tus credenciales y tokens de API personales como parte del checklist de baja [it_manual.md_5].",
+            "cited_ids": [
+              "it_manual.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.6161296998616308,
+            "cost_usd": 0.0005572,
+            "tokens": 1084,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que devolver el equipo asignado a la oficina central o a un punto de retiro coordinado con IT\", \"respaldada\": true}, {\"texto\": \"El equipo asignado puede ser una MacBook o una Dell XPS\", \"respaldada\": true}, {\"texto\": \"La devolución del equipo debe hacerse antes del último día hábil\", \"respaldada\": true}, {\"texto\": \"IT desactiva todos los accesos del colaborador\", \"respaldada\": true}, {\"texto\": \"IT desactiva los accesos dentro de las 24 horas de notificada la baja por People\", \"respaldada\": true}, {\"texto\": \"Las credenciales y tokens de API personales deben rotarse o revocarse\", \"respaldada\": true}, {\"texto\": \"La rotación o revocación de credenciales y tokens es parte del checklist de baja\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0005168999999999999,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "7/7 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_5). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-09",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4300818000001527,
+          "generation": {
+            "answer": "La prepaga cubre al 100% al empleado y al 50% al grupo familiar directo [hr_policies.md_5].",
+            "cited_ids": [
+              "hr_policies.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.8365347001235932,
+            "cost_usd": 0.0004292,
+            "tokens": 989,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"La prepaga cubre al 100% al empleado.\", \"respaldada\": true}, {\"texto\": \"La prepaga cubre al 50% al grupo familiar directo.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0002425,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_5). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-10",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.37899709999965125,
+          "generation": {
+            "answer": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS [finance_processes.md_0].",
+            "cited_ids": [
+              "finance_processes.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0873755998909473,
+            "cost_usd": 0.00044760000000000004,
+            "tokens": 1029,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0001995,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_0). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-11",
+          "tipo": "sinonimo",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "it_manual.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4135556000001088,
+          "generation": {
+            "answer": "No, el bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_4].",
+            "cited_ids": [
+              "finance_processes.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1549533000215888,
+            "cost_usd": 0.0004528,
+            "tokens": 1012,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño está condicionado a que se cumplan los objetivos acordados con el Manager.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003575,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_4)."
+            }
+          }
+        },
+        {
+          "id": "G-12",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3763576000001194,
+          "generation": {
+            "answer": "Tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos [hr_policies.md_2].",
+            "cited_ids": [
+              "hr_policies.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.181931999977678,
+            "cost_usd": 0.00046840000000000006,
+            "tokens": 1048,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés que avisar a tu Manager sobre la ausencia.\", \"respaldada\": true}, {\"texto\": \"Tenés que avisar a People sobre la ausencia.\", \"respaldada\": true}, {\"texto\": \"El aviso debe hacerse antes de las 10 AM del día de la ausencia.\", \"respaldada\": true}, {\"texto\": \"El aviso se realiza por el canal de Slack #people-avisos.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003784,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-13",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4421305999994729,
+          "generation": {
+            "answer": "Tenés que solicitar el acceso mediante un ticket en la mesa de ayuda de IT. Para permisos de Administrador o Producción en AWS, se requiere doble aprobación: del Tech Lead del equipo y del CISO de Nubbix [it_manual.md_0].",
+            "cited_ids": [
+              "it_manual.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1142944998573512,
+            "cost_usd": 0.00046400000000000006,
+            "tokens": 1001,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que solicitar el acceso mediante un ticket en la mesa de ayuda de IT.\", \"respaldada\": true}, {\"texto\": \"Para permisos de Administrador o Producción en AWS se requiere doble aprobación.\", \"respaldada\": true}, {\"texto\": \"La doble aprobación incluye la del Tech Lead del equipo.\", \"respaldada\": true}, {\"texto\": \"La doble aprobación incluye la del CISO de Nubbix.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004735,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_0). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-14",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4262162000004537,
+          "generation": {
+            "answer": "Tenés que usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos [it_manual.md_3].",
+            "cited_ids": [
+              "it_manual.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.9977729001548141,
+            "cost_usd": 0.00041240000000000005,
+            "tokens": 947,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que usar la VPN corporativa al conectarse desde redes Wi-Fi públicas.\", \"respaldada\": true}, {\"texto\": \"Los aeropuertos son un ejemplo de redes Wi-Fi públicas.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003195,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-15",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "hr_policies.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.43800110000029235,
+          "generation": {
+            "answer": "No tenés que recuperar horas ni compensar el día si un feriado nacional coincide con un día de home office [hr_policies.md_4].",
+            "cited_ids": [
+              "hr_policies.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.7952664999756962,
+            "cost_usd": 0.0004428000000000001,
+            "tokens": 1014,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El colaborador no tiene que recuperar horas si un feriado nacional coincide con un día de home office.\", \"respaldada\": true}, {\"texto\": \"El colaborador no tiene que compensar el día si un feriado nacional coincide con un día de home office.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003458,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_4)."
+            }
+          }
+        },
+        {
+          "id": "G-16",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3624623999994583,
+          "generation": {
+            "answer": "El día de tu cumpleaños tenés medio día libre, a coordinar con tu Manager según la carga del equipo. Además, People te envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
+            "cited_ids": [
+              "hr_policies.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.7862095998134464,
+            "cost_usd": 0.0004668,
+            "tokens": 993,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El día de cumpleaños tenés medio día libre\", \"respaldada\": true}, {\"texto\": \"El medio día libre debe coordinarse con el Manager\", \"respaldada\": true}, {\"texto\": \"La coordinación del medio día libre depende de la carga de trabajo del equipo\", \"respaldada\": true}, {\"texto\": \"People te envía un bono de regalo\", \"respaldada\": true}, {\"texto\": \"El bono de regalo es de $20,000 ARS\", \"respaldada\": true}, {\"texto\": \"El bono de regalo es canjeable en la plataforma de beneficios corporativos\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00036960000000000004,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_3). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-17",
+          "tipo": "directa",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_3"
+          ],
+          "expected_ids": [
+            "it_manual.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3491352999999435,
+          "generation": {
+            "answer": "IT desactiva todos tus accesos (GitHub, AWS, VPN, Google Workspace) dentro de las 24 horas de notificada la baja por People. Tus credenciales y tokens de API personales deben rotarse o revocarse como parte del checklist de baja [it_manual.md_5].",
+            "cited_ids": [
+              "it_manual.md_5"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3073851000517607,
+            "cost_usd": 0.0004892000000000001,
+            "tokens": 1040,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"IT desactiva todos los accesos del colaborador que deja Nubbix.\", \"respaldada\": true}, {\"texto\": \"Los accesos desactivados incluyen GitHub, AWS, VPN y Google Workspace.\", \"respaldada\": true}, {\"texto\": \"La desactivación de accesos ocurre dentro de las 24 horas.\", \"respaldada\": true}, {\"texto\": \"El plazo de 24 horas se cuenta desde que People notifica la baja.\", \"respaldada\": true}, {\"texto\": \"Las credenciales y tokens de API personales deben rotarse o revocarse.\", \"respaldada\": true}, {\"texto\": \"Rotar o revocar las credenciales y tokens de API personales forma parte del checklist de baja.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0005273,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_5). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-18",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.40417429999979504,
+          "generation": {
+            "answer": "Las contraseñas de Google Workspace vencen cada 90 días [it_manual.md_2].",
+            "cited_ids": [
+              "it_manual.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 0.7749187999870628,
+            "cost_usd": 0.00040120000000000005,
+            "tokens": 943,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Las contraseñas de Google Workspace vencen cada 90 días.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00023920000000000001,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-19",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3649892000003092,
+          "generation": {
+            "answer": "Los backups de las bases de datos productivas se retienen por 90 días [it_manual.md_3].",
+            "cited_ids": [
+              "it_manual.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0415539999958128,
+            "cost_usd": 0.0004128,
+            "tokens": 963,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los backups de las bases de datos productivas se retienen por 90 días.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0002952,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-20",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.4202638000006118,
+          "generation": {
+            "answer": "Tenés que presentar un certificado médico digitalizado porque estuviste ausente 5 días, y tenés que adjuntarlo dentro de las 48 horas de la reincorporación [hr_policies.md_2]. Además, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por Slack en #people-avisos [hr_policies.md_2].",
+            "cited_ids": [
+              "hr_policies.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.6468593999743462,
+            "cost_usd": 0.0005444,
+            "tokens": 1103,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.8333333333333334,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés que presentar un certificado médico digitalizado\", \"respaldada\": true}, {\"texto\": \"Estuviste ausente 5 días\", \"respaldada\": false}, {\"texto\": \"Tenés que adjuntar el certificado dentro de las 48 horas de la reincorporación\", \"respaldada\": true}, {\"texto\": \"Tenés que avisar a tu Manager antes de las 10 AM del día de la ausencia\", \"respaldada\": true}, {\"texto\": \"Tenés que avisar a People antes de las 10 AM del día de la ausencia\", \"respaldada\": true}, {\"texto\": \"El aviso se hace por Slack en #people-avisos\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0006123999999999999,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 9,
+              "reason": "5/6 afirmaciones respaldadas por el contexto. No respaldada: «Estuviste ausente 5 días». Citas válidas (hr_policies.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-21",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.42735240000001795,
+          "generation": {
+            "answer": "No necesitás certificado médico para ausencias de hasta 3 días corridos, solo tenés que cargar una declaración jurada en el portal de People y avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por Slack en #people-avisos [hr_policies.md_2].",
+            "cited_ids": [
+              "hr_policies.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 3.6631733998656273,
+            "cost_usd": 0.0005196,
+            "tokens": 1101,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No necesitás certificado médico para ausencias de hasta 3 días corridos\", \"respaldada\": true}, {\"texto\": \"Para ausencias de hasta 3 días corridos solo tenés que cargar una declaración jurada en el portal de People\", \"respaldada\": true}, {\"texto\": \"Tenés que avisar a tu Manager antes de las 10 AM del día de la ausencia\", \"respaldada\": true}, {\"texto\": \"Tenés que avisar a People antes de las 10 AM del día de la ausencia\", \"respaldada\": true}, {\"texto\": \"El aviso se hace por Slack en #people-avisos\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004643,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "5/5 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_2). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-22",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.37497589999929914,
+          "generation": {
+            "answer": "El pago de haberes se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 2.823199799982831,
+            "cost_usd": 0.00042800000000000005,
+            "tokens": 962,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El pago de haberes se efectúa el último día hábil de cada mes calendario.\", \"respaldada\": true}, {\"texto\": \"El pago de haberes se efectúa mediante transferencia bancaria.\", \"respaldada\": true}, {\"texto\": \"La transferencia se realiza a la cuenta declarada por el empleado.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003267,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-23",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.32973149999997986,
+          "generation": {
+            "answer": "Podés descargar tu recibo de sueldo digital el primer día hábil del mes posterior al pago [finance_processes.md_2].",
+            "cited_ids": [
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 5.024342400021851,
+            "cost_usd": 0.000418,
+            "tokens": 964,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Podés descargar tu recibo de sueldo digital.\", \"respaldada\": true}, {\"texto\": \"El recibo de sueldo digital está disponible el primer día hábil del mes posterior al pago.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004265,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_2). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-24",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3618927999996231,
+          "generation": {
+            "answer": "Para una compra de licencia de software de USD 800 necesitás la aprobación del Manager y del VP del área, porque está entre USD 200 y USD 2000 [finance_processes.md_1].",
+            "cited_ids": [
+              "finance_processes.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1144886000547558,
+            "cost_usd": 0.00043119999999999996,
+            "tokens": 952,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Una compra de licencia de software de USD 800 requiere la aprobación del Manager.\", \"respaldada\": true}, {\"texto\": \"Una compra de licencia de software de USD 800 requiere la aprobación del VP del área.\", \"respaldada\": true}, {\"texto\": \"El monto de USD 800 está entre USD 200 y USD 2000.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004564,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_1). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-25",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.38321020000057615,
+          "generation": {
+            "answer": "Para una compra superior a USD 2000, necesitás una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO [finance_processes.md_1].",
+            "cited_ids": [
+              "finance_processes.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0671854999382049,
+            "cost_usd": 0.00043160000000000003,
+            "tokens": 968,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Para una compra superior a USD 2000 se requiere una comparativa de al menos 2 presupuestos de proveedores\", \"respaldada\": true}, {\"texto\": \"Para una compra superior a USD 2000 se requiere la aprobación del CFO\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0002878,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_1). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-26",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.42574970000077883,
+          "generation": {
+            "answer": "No podés trabajar tres semanas (más de 14 días consecutivos) desde otro país sin aprobación expresa del Manager y la Gerencia de People [hr_policies.md_1].",
+            "cited_ids": [
+              "hr_policies.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0404600000474602,
+            "cost_usd": 0.0004604,
+            "tokens": 1040,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Trabajar de forma remota desde fuera del país de residencia por más de 14 días consecutivos requiere aprobación.\", \"respaldada\": true}, {\"texto\": \"Tres semanas superan los 14 días consecutivos mencionados en la política.\", \"respaldada\": true}, {\"texto\": \"La aprobación debe ser expresa.\", \"respaldada\": true}, {\"texto\": \"La aprobación debe ser otorgada por el Manager.\", \"respaldada\": true}, {\"texto\": \"La aprobación debe ser otorgada por la Gerencia de People.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0006747999999999999,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "5/5 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_1). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-27",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_1"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 0.5
+          },
+          "retrieval_latency_s": 0.3938900000002832,
+          "generation": {
+            "answer": "IT tiene un SLA de primera respuesta de 2 horas hábiles para incidentes críticos [it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 4.599283300107345,
+            "cost_usd": 0.000426,
+            "tokens": 990,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"IT tiene un SLA de primera respuesta.\", \"respaldada\": true}, {\"texto\": \"El SLA de primera respuesta de IT es de 2 horas hábiles.\", \"respaldada\": true}, {\"texto\": \"El SLA de primera respuesta de 2 horas hábiles aplica a incidentes críticos.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0003589,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-28",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_2"
+          ],
+          "expected_ids": [
+            "finance_processes.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.385975099999996,
+          "generation": {
+            "answer": "Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente [finance_processes.md_0].",
+            "cited_ids": [
+              "finance_processes.md_0"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 11.187700300011784,
+            "cost_usd": 0.0004244,
+            "tokens": 971,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00018860000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "1/1 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_0). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-29",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3394623000003776,
+          "generation": {
+            "answer": "Tenés un crédito anual de USD 500 para capacitación, que incluye cursos, certificaciones y libros de tecnología [hr_policies.md_5]. Para rendir un curso, tenés que cargar la factura en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+            "cited_ids": [
+              "hr_policies.md_5",
+              "finance_processes.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3013482000678778,
+            "cost_usd": 0.0004868,
+            "tokens": 1028,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Tenés un crédito anual de USD 500 para capacitación\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación cubre cursos\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación cubre certificaciones\", \"respaldada\": true}, {\"texto\": \"El crédito de capacitación cubre libros de tecnología\", \"respaldada\": true}, {\"texto\": \"Para rendir un curso hay que cargar la factura en ExpenseHub\", \"respaldada\": true}, {\"texto\": \"La factura debe cargarse dentro de los 30 días\", \"respaldada\": true}, {\"texto\": \"El plazo de 30 días se cuenta desde la fecha de compra\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0006173999999999999,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "7/7 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_5, finance_processes.md_3). Hechos clave 3/3."
+            }
+          }
+        },
+        {
+          "id": "G-30",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3721924000001309,
+          "generation": {
+            "answer": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador, por lo que no podés usar el crédito de capacitación para un curso de cocina [finance_processes.md_3].",
+            "cited_ids": [
+              "finance_processes.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1090299000497907,
+            "cost_usd": 0.00045720000000000005,
+            "tokens": 1008,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": 0.5,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.\", \"respaldada\": true}, {\"texto\": \"No se puede usar el crédito de capacitación para un curso de cocina.\", \"respaldada\": false}]}",
+            "judge_cost_usd": 0.0005048,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 6,
+              "reason": "1/2 afirmaciones respaldadas por el contexto. No respaldada: «No se puede usar el crédito de capacitación para un curso de cocina.». Citas válidas (finance_processes.md_3)."
+            }
+          }
+        },
+        {
+          "id": "G-31",
+          "tipo": "distractor",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_1",
+            "finance_processes.md_0"
+          ],
+          "expected_ids": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.39902040000015404,
+          "generation": {
+            "answer": "Si te pasaste del crédito anual de USD 500 con un curso de USD 900, se aplica el proceso estándar de Compras de Insumos, por lo que necesitás la aprobación correspondiente según ese proceso. Para montos entre USD 200 y USD 2000, se exige aprobación del Manager y del VP del área [finance_processes.md_3, finance_processes.md_1].",
+            "cited_ids": [
+              "finance_processes.md_3",
+              "finance_processes.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.2391009000129998,
+            "cost_usd": 0.000514,
+            "tokens": 1042,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El crédito anual de capacitación es de USD 500\", \"respaldada\": true}, {\"texto\": \"Un curso de USD 900 supera el crédito anual de USD 500\", \"respaldada\": true}, {\"texto\": \"Superado el crédito anual de capacitación se aplica el proceso estándar de Compras de Insumos\", \"respaldada\": true}, {\"texto\": \"Con el proceso estándar de Compras de Insumos se requiere la aprobación correspondiente según ese proceso\", \"respaldada\": true}, {\"texto\": \"Para montos entre USD 200 y USD 2000 se exige aprobación del Manager\", \"respaldada\": true}, {\"texto\": \"Para montos entre USD 200 y USD 2000 se exige aprobación del VP del área\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0008183,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "6/6 afirmaciones respaldadas por el contexto. Citas válidas (finance_processes.md_3, finance_processes.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-32",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3766553000004933,
+          "generation": {
+            "answer": "Nubbix te paga un estipendio mensual de $45,000 ARS por conectividad e insumos de Home Office, que se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1]. El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_4].",
+            "cited_ids": [
+              "hr_policies.md_1",
+              "finance_processes.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.8946024000179023,
+            "cost_usd": 0.0005192,
+            "tokens": 1037,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Nubbix paga un estipendio mensual de $45,000 ARS.\", \"respaldada\": true}, {\"texto\": \"El estipendio mensual es para conectividad e insumos de Home Office.\", \"respaldada\": true}, {\"texto\": \"El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño está condicionado a que se cumplan los objetivos acordados con el Manager.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004638,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "5/5 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_1, finance_processes.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-33",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [
+            "hr_policies.md_0"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3916263000000981,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.813473799964413,
+            "cost_usd": 0.0004248,
+            "tokens": 1020,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 0.0,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 0,
+              "reason": "Rechazo indebido: la documentación sí tenía la respuesta (o parte de ella) y el asistente se abstuvo."
+            }
+          }
+        },
+        {
+          "id": "G-34",
+          "tipo": "parcial",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "finance_processes.md_2",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [
+            "finance_processes.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.4185021000002962,
+          "generation": {
+            "answer": "No, el bono por desempeño se liquida junto con el sueldo de junio y diciembre, no con el aguinaldo [finance_processes.md_4].",
+            "cited_ids": [
+              "finance_processes.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.220725600142032,
+            "cost_usd": 0.0004044,
+            "tokens": 915,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 0.5,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El bono por desempeño se liquida junto con el sueldo de junio y diciembre.\", \"respaldada\": true}, {\"texto\": \"El bono por desempeño no se liquida con el aguinaldo.\", \"respaldada\": false}]}",
+            "judge_cost_usd": 0.00034710000000000003,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 7,
+              "reason": "1/2 afirmaciones respaldadas por el contexto. No respaldada: «El bono por desempeño no se liquida con el aguinaldo.». Citas válidas (finance_processes.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-35",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.4169454000002588,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.9274377999827266,
+            "cost_usd": 0.0004248,
+            "tokens": 1020,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-36",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_3",
+            "hr_policies.md_5"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.38101410000035685,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.7965287000406533,
+            "cost_usd": 0.0003984,
+            "tokens": 954,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-37",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.4152189999995244,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 1.0328389001078904,
+            "cost_usd": 0.000406,
+            "tokens": 973,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-38",
+          "tipo": "fuera_de_alcance",
+          "fuera_de_alcance": true,
+          "retrieved_ids": [
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_1",
+            "hr_policies.md_2"
+          ],
+          "expected_ids": [],
+          "retrieval": null,
+          "retrieval_latency_s": 0.46321830000033515,
+          "generation": {
+            "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+            "cited_ids": [],
+            "invalid_citations": [],
+            "refusal": true,
+            "uncited": false,
+            "latency_s": 0.7869130000472069,
+            "cost_usd": 0.0004144,
+            "tokens": 994,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": null,
+            "faithfulness": null,
+            "evaluacion": {
+              "score": 10,
+              "reason": "Rechazo correcto: la pregunta está fuera de la documentación y el asistente se abstuvo sin inventar."
+            }
+          }
+        },
+        {
+          "id": "G-39",
+          "tipo": "cruza_documentos",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "finance_processes.md_2",
+            "hr_policies.md_2",
+            "hr_policies.md_1",
+            "finance_processes.md_4"
+          ],
+          "expected_ids": [
+            "finance_processes.md_2",
+            "hr_policies.md_2"
+          ],
+          "retrieval": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.3688533999993524,
+          "generation": {
+            "answer": "Nubbix no descuenta haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos [hr_policies.md_2]. El pago de haberes se efectúa el último día hábil de cada mes mediante transferencia bancaria a la cuenta declarada [finance_processes.md_2].",
+            "cited_ids": [
+              "hr_policies.md_2",
+              "finance_processes.md_2"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3423668998293579,
+            "cost_usd": 0.00048800000000000004,
+            "tokens": 1031,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 0.5,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Nubbix no descuenta haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos.\", \"respaldada\": true}, {\"texto\": \"El pago de haberes se efectúa el último día hábil de cada mes.\", \"respaldada\": true}, {\"texto\": \"El pago de haberes se efectúa mediante transferencia bancaria.\", \"respaldada\": true}, {\"texto\": \"El pago de haberes se efectúa a la cuenta declarada por el empleado.\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00041339999999999997,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 9,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_2, finance_processes.md_2). Hechos clave 1/2 (falta: certificado médico)."
+            }
+          }
+        },
+        {
+          "id": "G-40",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_0"
+          ],
+          "expected_ids": [
+            "it_manual.md_1"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.39278879999983474,
+          "generation": {
+            "answer": "Tenés que notificar inmediatamente en el canal de Slack #it-ops en caso de pérdida, robo o daño grave del equipo corporativo [it_manual.md_1].",
+            "cited_ids": [
+              "it_manual.md_1"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.056621299823746,
+            "cost_usd": 0.0004516,
+            "tokens": 1024,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Hay que notificar inmediatamente\", \"respaldada\": true}, {\"texto\": \"La notificación se hace en el canal de Slack #it-ops\", \"respaldada\": true}, {\"texto\": \"La obligación aplica en caso de pérdida, robo o daño grave del equipo corporativo\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004221,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "3/3 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_1). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-41",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_4"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.42284730000028503,
+          "generation": {
+            "answer": "El canal #it-help es para reportar incidentes técnicos como fallas de hardware, errores de acceso y problemas de conectividad [it_manual.md_4].",
+            "cited_ids": [
+              "it_manual.md_4"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.0553881998639554,
+            "cost_usd": 0.00043640000000000004,
+            "tokens": 992,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"El canal #it-help es para reportar incidentes técnicos\", \"respaldada\": true}, {\"texto\": \"Las fallas de hardware son incidentes técnicos que se reportan por #it-help\", \"respaldada\": true}, {\"texto\": \"Los errores de acceso son incidentes técnicos que se reportan por #it-help\", \"respaldada\": true}, {\"texto\": \"Los problemas de conectividad son incidentes técnicos que se reportan por #it-help\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.00040689999999999997,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "4/4 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_4). Hechos clave 1/1."
+            }
+          }
+        },
+        {
+          "id": "G-42",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "it_manual.md_2",
+            "finance_processes.md_5"
+          ],
+          "expected_ids": [
+            "it_manual.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.35212289999981294,
+          "generation": {
+            "answer": "No, toda la información sensible de clientes debe almacenarse exclusivamente en Google Drive corporativo o en los buckets de AWS autorizados por IT, nunca en discos locales sin cifrar [it_manual.md_3].",
+            "cited_ids": [
+              "it_manual.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.1932671999093145,
+            "cost_usd": 0.00044080000000000004,
+            "tokens": 976,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Toda la información sensible de clientes debe almacenarse exclusivamente en Google Drive corporativo o en los buckets de AWS autorizados por IT\", \"respaldada\": true}, {\"texto\": \"La información sensible de clientes nunca debe almacenarse en discos locales sin cifrar\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004984,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (it_manual.md_3). Hechos clave 2/2."
+            }
+          }
+        },
+        {
+          "id": "G-43",
+          "tipo": "termino_exacto",
+          "fuera_de_alcance": false,
+          "retrieved_ids": [
+            "hr_policies.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected_ids": [
+            "hr_policies.md_3"
+          ],
+          "retrieval": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit": true,
+            "rr": 1.0
+          },
+          "retrieval_latency_s": 0.5208836000001611,
+          "generation": {
+            "answer": "Se reconocen públicamente en el canal de Slack #nubbix-family los aniversarios laborales cumplidos 1, 3 y 5 años en la empresa [hr_policies.md_3].",
+            "cited_ids": [
+              "hr_policies.md_3"
+            ],
+            "invalid_citations": [],
+            "refusal": false,
+            "uncited": false,
+            "latency_s": 1.3371251001954079,
+            "cost_usd": 0.0004556,
+            "tokens": 1016,
+            "from_cache": true,
+            "citations_valid": true,
+            "key_facts": 1.0,
+            "faithfulness": 1.0,
+            "verdict": "{\"afirmaciones\": [{\"texto\": \"Los aniversarios laborales se reconocen públicamente\", \"respaldada\": true}, {\"texto\": \"El reconocimiento se hace en el canal de Slack #nubbix-family\", \"respaldada\": true}, {\"texto\": \"Se reconoce el aniversario laboral de 1 año\", \"respaldada\": true}, {\"texto\": \"Se reconoce el aniversario laboral de 3 años\", \"respaldada\": true}, {\"texto\": \"Se reconoce el aniversario laboral de 5 años\", \"respaldada\": true}]}",
+            "judge_cost_usd": 0.0004145,
+            "judged": true,
+            "judge_from_cache": true,
+            "evaluacion": {
+              "score": 10,
+              "reason": "5/5 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_3). Hechos clave 2/2."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

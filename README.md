@@ -14,7 +14,8 @@ Chroma persistente) → **consulta** híbrida BM25 + vectorial fusionada con RRF
 honesto → **evaluación** de retrieval y generación por separado sobre un golden dataset de 43 preguntas.
 
 **Resultado:** chunking por estructura + búsqueda híbrida: recall@4 = 1.00, MRR = 0.95, faithfulness = 0.97,
-citas válidas 100%, rechazo correcto 5/5, 1 rechazo indebido en 38 (sección [Evals](#9-evals)).
+citas válidas 100%, rechazo correcto 5/5, 1 rechazo indebido en 38, **score del evaluador 9.6/10**
+(sección [Evals](#9-evals)).
 
 ## Índice
 1. [Setup](#1-setup) · 2. [Uso](#2-uso) · 3. [Corpus](#3-corpus) · 4. [Arquitectura](#4-arquitectura) ·
@@ -63,13 +64,15 @@ python -m ingest.ingest --strategy all --reset          # fixed | structure | al
 # 2) Consulta: stdout = sólo el JSON; logs y errores a stderr
 python -m src.main "¿Con cuánta anticipación tengo que pedir las vacaciones?"
 python -m src.main "..." --strategy fixed --top-k 4 --mode hybrid     # mode: hybrid | vector | lexical
+python -m src.main "..." --verbose        # además imprime `meta` (detalle de la consulta) en stderr
 
 # 3) Evaluación
+python -m evals.evaluador "¿Con cuánta anticipación tengo que pedir las vacaciones?"   # {"score", "reason"}
 python -m evals.runner --strategies fixed structure --top-k 4
 python -m evals.runner --strategies structure --mode vector --skip-generation --output evals/results/ablation_vector.json
 ```
 
-Salida real (`docs/ejemplos/vacaciones.json`, con API):
+Salida real (`docs/ejemplos/vacaciones.json`, con API): **exactamente las tres claves de la consigna**.
 
 ```json
 {
@@ -83,41 +86,40 @@ Salida real (`docs/ejemplos/vacaciones.json`, con API):
       "content": "Políticas de Recursos Humanos - Nubbix > Licencias y Vacaciones\n\nTodos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.\nExisten licencias especiales remuneradas:\n- Nacimiento o adopción: 15 días corridos para el progenitor no gestante.\n- Matrimonio: 10 días corridos.\n- Fallecimiento de familiar directo (padres, hijos, cónyuge): 3 días hábiles.\n- Días por estudio: Hasta 10 días al año para exámenes universitarios (máximo 2 días por examen).",
       "score": 0.03278688524590164
     }
-  ],
-  "meta": {
-    "prompt_version": "v2",
-    "refusal": false,
-    "invalid_citations": [],
-    "uncited": false,
-    "retrieved": [
-      {"chunk_id": "hr_policies.md_0", "score": 0.0328, "vector_rank": 1, "lexical_rank": 1, "similarity": 0.54, "cited": true},
-      {"chunk_id": "hr_policies.md_4", "score": 0.0320, "vector_rank": 3, "lexical_rank": 2, "similarity": 0.42, "cited": false},
-      {"chunk_id": "hr_policies.md_2", "score": 0.0161, "vector_rank": 2, "lexical_rank": null, "similarity": 0.45, "cited": false},
-      {"chunk_id": "it_manual.md_4", "score": 0.0156, "vector_rank": 4, "lexical_rank": null, "similarity": 0.37, "cited": false}
-    ],
-    "strategy": "structure", "mode": "hybrid", "top_k": 4,
-    "embedding_model": "text-embedding-3-small",
-    "llm_calls": [{"provider": "openai", "model": "gpt-4.1-mini", "prompt_tokens": 1016, "completion_tokens": 30,
-                   "latency_s": 2.0, "attempts": 1, "cost_usd": 0.00045}],
-    "embedding_tokens": 15, "cost_usd": 0.00045, "latency_total_s": 3.67
-  }
+  ]
 }
 ```
-(Scores y similitudes redondeados y algunos campos de `meta` omitidos; el archivo tiene la salida completa.)
 
-- `user_question`, `system_answer`, `chunks_related[{chunk_id, source, content, score}]`: contrato de la consigna.
-  `chunks_related` trae **sólo los chunks citados** en la respuesta (en orden de cita); vacío en un rechazo.
+- `user_question`, `system_answer`, `chunks_related[{chunk_id, source, section, content, score}]`: contrato de la
+  consigna, sin claves extra. `chunks_related` trae **sólo los chunks citados** en la respuesta (en orden de cita);
+  vacío en un rechazo.
 - **`score` es el puntaje RRF, no una similitud.** Con k=60 y 20 candidatos por buscador va de 1/80 = 0.0125
   (20° en un solo buscador) a 2/61 ≈ 0.0328 (1° en vectorial y en BM25). Sólo ordena; no es una probabilidad.
-  La similitud coseno está en `meta.retrieved[].similarity`.
-- `meta` (agregado propio): chunks recuperados con su posición en cada buscador y si se citaron, citas
-  inventadas descartadas, uso/costo de cada llamada al LLM y latencias.
+- **El detalle de cada consulta no va en la respuesta**: se agrega a `logs/consultas.jsonl` (gitignored, una línea
+  por consulta) y, con `--verbose`, se imprime también en stderr como `{"meta": {...}}`. Trae los chunks
+  recuperados con su posición en cada buscador, su similitud coseno y si se citaron, las citas inventadas
+  descartadas, la versión del prompt, uso/costo de cada llamada al LLM y latencias:
+
+```json
+{"meta": {"prompt_version": "v2", "refusal": false, "invalid_citations": [], "uncited": false,
+  "retrieved": [
+    {"chunk_id": "hr_policies.md_0", "score": 0.0328, "vector_rank": 1, "lexical_rank": 1, "similarity": 0.54, "cited": true},
+    {"chunk_id": "hr_policies.md_4", "score": 0.0320, "vector_rank": 3, "lexical_rank": 2, "similarity": 0.42, "cited": false},
+    "..."],
+  "strategy": "structure", "mode": "hybrid", "top_k": 4, "embedding_model": "text-embedding-3-small",
+  "llm_calls": [{"provider": "openai", "model": "gpt-4.1-mini", "prompt_tokens": 1016, "completion_tokens": 30,
+                 "latency_s": 2.0, "attempts": 1, "cost_usd": 0.00045}],
+  "cost_usd": 0.00045, "latency_total_s": 3.67}}
+```
+(Redondeado; el registro tiene los valores completos.) Si el registro no se puede escribir, la consulta igual
+responde y queda un warning en stderr.
 
 Códigos de salida de `src.main`: 0 ok · 1 configuración (API key, provider) · 2 pregunta vacía o argumentos
 inválidos · 3 índice inexistente o de otro modelo de embeddings (el mensaje dice el comando de ingesta) ·
 **4 proveedor no disponible tras los reintentos** (LLM o embeddings; stderr dice cuál, p. ej. `no se pudo contactar
 al proveedor openai (embeddings) después de 4 intentos; último error: Connection error.`), sin JSON a medias en
-stdout. `ingest.ingest`: 0 ok · 1 error de configuración, de índice o de red.
+stdout. `evals.evaluador`: los mismos, más 5 si el juez no devuelve un veredicto válido. `ingest.ingest`: 0 ok ·
+1 error de configuración, de índice o de red.
 
 ## 3. Corpus
 
@@ -216,6 +218,28 @@ Aplicando los criterios escritos y commiteados **antes** de correr ([`docs/crite
    (0.36) porque, por el overlap, una misma pieza de evidencia está en dos chunks vecinos y los dos cuentan como
    útiles. `structure` usa ~5% más tokens por consulta (chunks más largos), irrelevante sin empate.
 
+### ¿Por qué `structure` tiene 18 chunks y no 20?
+
+La consigna pide al menos 20 chunks: `fixed` tiene 24 y cumple. `structure` tiene 18 porque el corpus tiene
+**18 secciones `##`** y ninguna supera el tope de 350 tokens. Para que `structure` llegue a 20 habría que bajar
+el tope **por debajo del tamaño de las secciones** y forzar cortes dentro de ellas. Se midió (retrieval, híbrida,
+top_k=4, mismo golden; `python -m ingest.ingest --strategy structure --max-tokens N` en un `CHROMA_DIR` aparte):
+
+| `structure` | chunks | precision@4 | recall@4 | MRR | lista de licencias en un chunk | qué cambia |
+|---|---|---|---|---|---|---|
+| **tope 350 (entregada)** | **18** | 0.30 | **1.00** | **0.95** | ✅ | — |
+| tope 155 (mínimo para llegar a 20) | 20 | 0.30 | 1.00 | 0.94 | ❌ | G-20 baja de 2° a 3° |
+| tope 120 | 30 | 0.30 | 0.97 | 0.86 | ❌ | G-21 pierde la evidencia; 8 preguntas bajan en el ranking |
+
+(`evals/results/chunking_structure_155.json` y `chunking_structure_120.json`.)
+
+- El **primer** corte que hace falta para pasar de 18 a 20 ya **parte la lista de licencias especiales**
+  (`hr_policies.md_0`, 155 tokens): el mismo defecto que llevó a descartar `fixed`.
+- No mejora ninguna métrica: con 20 chunks el MRR baja 0.01 y con 30 baja el recall y el MRR (los pedazos de una
+  sección compiten entre sí y la pieza correcta queda fuera del top-4, igual que le pasa a `fixed` en `cruza_documentos`).
+- **Se mantienen 18 chunks**: en este corpus la unidad natural es la sección, y partirla sólo para llegar a un
+  número empeora el sistema. Con un corpus más grande `structure` superaría los 20 sin cambiar nada.
+
 ## 6. Búsqueda híbrida
 
 Dos buscadores sobre la misma colección, fusionados con **Reciprocal Rank Fusion**:
@@ -300,13 +324,18 @@ Ejemplo real (G-05, `docs/ejemplos/estacionamiento.json`):
 {
   "user_question": "¿Nubbix tiene estacionamiento para empleados en la oficina?",
   "system_answer": "No encontré esa información en la documentación oficial de Nubbix.",
-  "chunks_related": [],
-  "meta": {"refusal": true, "retrieved": [
-    {"chunk_id": "hr_policies.md_0", "score": 0.0328, "vector_rank": 1, "lexical_rank": 1},
-    {"chunk_id": "it_manual.md_5", "score": 0.0315, "vector_rank": 5, "lexical_rank": 2},
-    {"chunk_id": "hr_policies.md_1", "score": 0.0315, "vector_rank": 4, "lexical_rank": 3},
-    {"chunk_id": "hr_policies.md_3", "score": 0.0306, "vector_rank": 3, "lexical_rank": 8}], "...": "..."}
+  "chunks_related": []
 }
+```
+
+Lo recuperado igual queda en el registro (`--verbose` / `logs/consultas.jsonl`):
+
+```json
+{"meta": {"refusal": true, "retrieved": [
+  {"chunk_id": "hr_policies.md_0", "score": 0.0328, "vector_rank": 1, "lexical_rank": 1},
+  {"chunk_id": "it_manual.md_5", "score": 0.0315, "vector_rank": 5, "lexical_rank": 2},
+  {"chunk_id": "hr_policies.md_1", "score": 0.0315, "vector_rank": 4, "lexical_rank": 3},
+  {"chunk_id": "hr_policies.md_3", "score": 0.0306, "vector_rank": 3, "lexical_rank": 8}], "...": "..."}}
 ```
 
 La búsqueda **siempre** devuelve 4 chunks, con scores altos incluso para una pregunta fuera de alcance (comparte
@@ -366,6 +395,40 @@ idéntico y los mismos hechos clave, citas y rechazos; la faithfulness cambió m
 (structure 0.97 → 0.96, fixed 0.93 → 0.95). **Ni el juez ni el generador son deterministas**: gpt-4.1-mini con
 `temperature=0` redactó distinto 11 de las 43 respuestas de `structure` (mismos datos, otra redacción), y el juez
 cambió el veredicto de 2. La decisión de la sección 5 no cambia.
+
+### Evaluador: `{"score": 0..10, "reason": "..."}`
+
+`evals/evaluador.py` resume cada respuesta en un puntaje de 0 a 10 con su motivo. **No suma otra llamada al
+LLM**: combina las métricas que ya calcula el proyecto.
+
+| caso | score |
+|---|---|
+| respuesta, con referencia del golden | `10 · (0.6·faithfulness + 0.2·citas + 0.2·hechos_clave)` |
+| respuesta, sin referencia (consulta en vivo) | `10 · (0.75·faithfulness + 0.25·citas)` |
+| rechazo de una pregunta fuera de alcance (o sin referencia) | 10 |
+| rechazo indebido · respuesta a una pregunta fuera de alcance | 0 |
+
+`citas` vale 1 si la respuesta cita al menos un chunk y ninguna cita fue inventada. Faithfulness pesa más porque
+inventar un dato de la empresa es la falla más cara. El `reason` nombra las afirmaciones que el juez no respaldó,
+las citas descartadas y los hechos clave que faltan. Si el juez no devuelve un JSON válido, no se inventa un
+puntaje (`None`, exit 5 en la CLI).
+
+```
+$ python -m evals.evaluador "¿Con cuánta anticipación tengo que pedir las vacaciones?"
+{"score": 10, "reason": "2/2 afirmaciones respaldadas por el contexto. Citas válidas (hr_policies.md_0)."}
+```
+
+El runner agrega `generation.evaluacion` a cada pregunta y el promedio en `generation.score`. Con las mismas
+respuestas y veredictos de la corrida oficial (desde la caché, sin costo; `evals/results/evaluador.json`):
+
+| | fixed | **structure** |
+|---|---|---|
+| score promedio (43 preguntas) | 9.5 | **9.6** |
+| preguntas con score < 9 | 9 | 3 |
+
+Las 3 de `structure` son las mismas fallas de la sección 10: G-33 (0, rechazo indebido), G-34 (7, «no se liquida
+con el aguinaldo») y G-30 (6, el desacuerdo conocido del juez). El score no reemplaza las métricas por separado:
+sirve para ordenar respuestas y encontrar rápido las que hay que revisar.
 
 ### Calibración del juez
 
@@ -437,6 +500,8 @@ configuración de cada corrida de evals.
 Metodología TDD: los tests de `tests/test_0N_*.py` son la especificación (contratos de módulos y firmas) y se
 escribieron antes del código; los `test_0Nb_*_extra.py` son tests propios agregados en cada fase (bordes del
 rechazo y las citas, reintentos con red simulada, caché del juez, Chroma devolviendo resultados raros).
+`test_11_devolucion_extra.py` cubre los ajustes de la devolución: salida con exactamente tres claves, registro
+y `--verbose`, evaluador `{score, reason}` y `--max-tokens` en la ingesta.
 El proceso completo (fases, reglas y comandos) está en [`docs/proceso_tdd.md`](docs/proceso_tdd.md).
 
 ```bash
@@ -452,9 +517,10 @@ ingest/        corpus.py · chunking.py · ingest.py (CLI de ingesta)
 src/           config.py · embeddings.py · vector_store.py · lexical.py · hybrid.py
                generation.py · llm.py · service.py · main.py (CLI de consulta)
 prompts/       generation.yaml · judge_groundedness.yaml
-evals/         dataset.jsonl · label_chunks.py · metrics.py · runner.py · results/*.json
+evals/         dataset.jsonl · label_chunks.py · metrics.py · evaluador.py · runner.py · results/*.json
 docs/          proceso_tdd.md · criterios_fase10.md · calibracion_juez.md · revision_dataset.md · ejemplos/*.json
 data/corpus/   los 3 documentos (data/chroma/ se genera con la ingesta y no se versiona)
+logs/          consultas.jsonl: detalle (`meta`) de cada consulta de la CLI (no se versiona)
 tests/         contratos por fase + tests propios
 ```
 
